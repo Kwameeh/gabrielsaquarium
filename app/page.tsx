@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import AquariumHero from '@/components/hero/AquariumHero';
 import { AnnouncementBar } from '@/components/header/AnnouncementBar';
 import { TrustStrip } from '@/components/home/TrustStrip';
@@ -60,6 +61,51 @@ function buildHeroGalleryItems(sanityHeroItems: any[]): GalleryItemData[] {
       type: (sanityDoc.mediaType as 'editorial' | 'video') || defaultItem.type,
     };
   });
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { data: settings } = await sanityFetch({ query: settingsQuery }).catch(() => ({ data: null }));
+
+  const title = settings?.metaTitle || "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece";
+  const description =
+    settings?.metaDescription ||
+    "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.";
+
+  let ogImageUrl = 'https://gabrielsaquarium.com/images/og-image.jpg';
+  if (settings?.ogImage) {
+    try {
+      ogImageUrl = urlFor(settings.ogImage).width(1200).height(630).url();
+    } catch {}
+  }
+
+  return {
+    title,
+    description,
+    openGraph: {
+      type: 'website',
+      locale: 'en_GH',
+      url: 'https://gabrielsaquarium.com',
+      title,
+      description,
+      siteName: "Gabriel's Aquarium",
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          width: 1200,
+          height: 630,
+          type: 'image/jpeg',
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImageUrl],
+    },
+  };
 }
 
 export default async function Home() {

@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: "Custom Aquarium Builds & Living Reef Installations",
+  description:
+    "Custom-crafted aquariums engineered to transform your space in Ghana. 12+ years experience, 1000+ projects delivered, and fast turnaround times.",
+};
 import { SiteHeader } from '@/components/header/SiteHeader';
 import { Footer } from '@/components/home/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';

@@ -6,6 +6,7 @@ export const siteSettings = defineType({
   type: 'document',
   fieldsets: [
     { name: 'general', title: 'General & Contact Info', options: { collapsible: true, collapsed: false } },
+    { name: 'seo', title: 'SEO & Social Share Preview', options: { collapsible: true, collapsed: true } },
     { name: 'hero', title: 'Homepage: Hero Section', options: { collapsible: true, collapsed: true } },
     { name: 'trust', title: 'Homepage: Trust Strip', options: { collapsible: true, collapsed: true } },
     { name: 'categories', title: 'Homepage: Category Showcase', options: { collapsible: true, collapsed: true } },
@@ -49,12 +50,51 @@ export const siteSettings = defineType({
     defineField({ name: 'announcementText', title: 'Announcement bar text', type: 'string', fieldset: 'general', initialValue: 'Free consultation on all custom aquarium builds across Greater Accra' }),
     defineField({ name: 'announcementActive', title: 'Show announcement bar', type: 'boolean', fieldset: 'general', initialValue: true }),
 
+    // 1.5. SEO & Social Share Preview
+    defineField({
+      name: 'metaTitle',
+      title: 'SEO Title (Sharing Card Title)',
+      type: 'string',
+      fieldset: 'seo',
+      initialValue: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
+      description: 'Used for Google search and link sharing cards on WhatsApp, Facebook, Twitter',
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'SEO Description (Sharing Card Description)',
+      type: 'text',
+      rows: 3,
+      fieldset: 'seo',
+      initialValue: "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+      description: 'The preview text shown on search engines and social cards',
+    }),
+    defineField({
+      name: 'ogImage',
+      title: 'Social Share Card Image (1200x630)',
+      type: 'image',
+      fieldset: 'seo',
+      description: 'The image preview shown when sharing the link on WhatsApp, Twitter, Facebook, iMessage',
+    }),
+
     // 2. Hero Section
     defineField({ name: 'heroBadge', title: 'Hero Badge', type: 'string', fieldset: 'hero', initialValue: "Ghana's Premier Aquarium Specialist" }),
-    defineField({ name: 'heroHeadline', title: 'Hero Headline', type: 'string', fieldset: 'hero', initialValue: 'Handcrafted Aquariums & Living Reefs' }),
-    defineField({ name: 'heroSubheadline', title: 'Hero Subtitle', type: 'text', rows: 2, fieldset: 'hero', initialValue: 'Custom living walls, curved-glass panoramic tanks, vibrant live fish, and professional maintenance across Greater Accra.' }),
+    defineField({ name: 'heroHeadline', title: 'Hero Headline', type: 'string', fieldset: 'hero', initialValue: 'Your Space Deserves a Living Masterpiece' }),
+    defineField({ name: 'heroSubheadline', title: 'Hero Subtitle', type: 'text', rows: 2, fieldset: 'hero', initialValue: 'Custom-crafted aquariums and living reefs, designed to transform your space.' }),
     defineField({ name: 'heroCtaPrimary', title: 'Primary CTA Button Text', type: 'string', fieldset: 'hero', initialValue: 'Browse Tanks' }),
     defineField({ name: 'heroCtaSecondary', title: 'Secondary CTA Button Text', type: 'string', fieldset: 'hero', initialValue: 'Get a Custom Quote' }),
+    defineField({
+      name: 'heroExperienceItems',
+      title: 'Hero Experience Highlights',
+      type: 'array',
+      of: [{ type: 'string' }],
+      fieldset: 'hero',
+      description: 'Trust highlights displayed at the bottom of the hero section',
+      initialValue: [
+        '12+ Years Experience',
+        '1000+ Projects Delivered',
+        'Fast Turnaround Times',
+      ],
+    }),
     defineField({ name: 'heroGuaranteeTitle', title: 'Floating Guarantee Badge Title', type: 'string', fieldset: 'hero', initialValue: "Gabriel's Guarantee" }),
     defineField({ name: 'heroGuaranteeText', title: 'Floating Guarantee Badge Text', type: 'string', fieldset: 'hero', initialValue: 'Live Fish Health & Leak-Free Tank Guarantee' }),
 

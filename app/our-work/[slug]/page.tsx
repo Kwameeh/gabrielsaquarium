@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -6,7 +7,8 @@ import { SiteHeader } from '@/components/header/SiteHeader';
 import { Footer } from '@/components/home/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { FloatingWhatsApp } from '@/components/whatsapp/FloatingWhatsApp';
-import { ArrowLeft, Building, Ruler, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Building, Ruler } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppIcon';
 import { waLink } from '@/lib/whatsapp';
 import { sanityFetch } from '@/sanity/lib/live';
 import { projectQuery, projectsQuery, settingsQuery } from '@/lib/queries';
@@ -175,6 +177,58 @@ export async function generateStaticParams() {
     ...(sanityProjects || []).filter((p: any) => p.slug).map((p: any) => p.slug),
   ]);
   return Array.from(allSlugs).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { data: sanityProject } = await sanityFetch({
+    query: projectQuery,
+    params: { slug },
+  }).catch(() => ({ data: null }));
+
+  const fallback = PROJECTS_DATA.find((p) => p.slug === slug);
+  if (!sanityProject && !fallback) {
+    return {
+      title: "Project Showcase | Gabriel's Aquarium",
+    };
+  }
+
+  const title = `${sanityProject?.title || fallback?.title} | Gabriel's Aquarium Ghana`;
+  const desc =
+    sanityProject?.summary ||
+    fallback?.description ||
+    'Custom handcrafted aquarium build and living reef installation in Ghana.';
+  const img =
+    sanityProject?.images && sanityProject.images[0]
+      ? urlFor(sanityProject.images[0]).width(1200).url()
+      : fallback?.image || '/images/og-image.jpg';
+
+  return {
+    title,
+    description: desc,
+    openGraph: {
+      title,
+      description: desc,
+      images: [
+        {
+          url: img,
+          width: 1200,
+          height: 630,
+          alt: sanityProject?.title || fallback?.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: desc,
+      images: [img],
+    },
+  };
 }
 
 export default async function ProjectDetailPage({
@@ -350,9 +404,9 @@ export default async function ProjectDetailPage({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-6 rounded-2xl bg-whatsapp hover:bg-whatsapp/90 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white stroke-none" />
+                  <WhatsAppIcon className="w-4 h-4 fill-white" />
                   <span>Want Something Similar? Inquire</span>
                 </a>
               </div>

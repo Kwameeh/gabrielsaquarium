@@ -63,6 +63,7 @@ export function AquariumHero({
         subheadline={settings?.heroSubheadline}
         primaryCta={settings?.heroCtaPrimary}
         secondaryCta={settings?.heroCtaSecondary}
+        experienceItems={settings?.heroExperienceItems}
       />
 
       {/* 4. Bottom-Left Floating Guarantee Badge (z-index: 40) */}

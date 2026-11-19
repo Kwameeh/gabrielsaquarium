@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, Clock, MessageCircle } from 'lucide-react';
+import { Phone, Mail, Clock } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppIcon';
 import { waLink } from '@/lib/whatsapp';
 import { urlFor } from '@/sanity/lib/image';
 
@@ -53,7 +54,7 @@ export function Footer({
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full text-xs font-semibold bg-whatsapp hover:bg-whatsapp/90 text-white shadow-lg flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
             >
-              <MessageCircle className="w-4 h-4 fill-white stroke-none" />
+              <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Chat on WhatsApp</span>
             </a>
             <a

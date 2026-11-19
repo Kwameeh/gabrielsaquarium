@@ -23,45 +23,59 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://gabrielsaquarium.com"),
   title: {
-    default: "Gabriel's Aquarium — Handcrafted Aquariums, Live Fish & Custom Builds in Ghana",
+    default: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
     template: "%s | Gabriel's Aquarium",
   },
   description:
-    "Ghana's premier aquarium specialist. Handcrafted curved-glass tanks, custom living reef installations, healthy live fish, premium feeds, and professional aquarium maintenance delivered and installed across Ghana.",
+    "Ghana's premier aquarium specialist. Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Greater Accra and Ghana.",
   keywords: [
     "aquarium Ghana",
     "curved glass fish tanks Accra",
     "custom aquarium builder Ghana",
+    "living reef aquariums Ghana",
     "buy live fish Ghana",
     "discus fish Accra",
     "marine reef tanks Ghana",
     "aquarium maintenance service Ghana",
+    "Gabriel's Aquarium",
+    "living masterpiece aquarium Ghana",
   ],
   authors: [{ name: "Gabriel's Aquarium" }],
   creator: "Gabriel's Aquarium",
+  publisher: "Gabriel's Aquarium",
   openGraph: {
     type: "website",
     locale: "en_GH",
     url: "https://gabrielsaquarium.com",
-    title: "Gabriel's Aquarium — Handcrafted Aquariums, Live Fish & Custom Builds in Ghana",
+    title: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
     description:
-      "Handcrafted curved-glass panoramic tanks, living coral reefs, and healthy live fish delivered safely across Ghana.",
+      "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
     siteName: "Gabriel's Aquarium",
     images: [
       {
-        url: "/images/project-01-living-room-feature-tank-main.jpg",
+        url: "/images/og-image.jpg",
+        secureUrl: "https://gabrielsaquarium.com/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Gabriel's Aquarium - Handcrafted Curved Glass Tanks in Ghana",
+        type: "image/jpeg",
+        alt: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
+      },
+      {
+        url: "/images/og-image.png",
+        secureUrl: "https://gabrielsaquarium.com/images/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gabriel's Aquarium — Handcrafted Aquariums & Living Reefs",
+    title: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
     description:
-      "Custom curved-glass tanks, vibrant marine reefs, and healthy live fish in Ghana.",
-    images: ["/images/project-01-living-room-feature-tank-main.jpg"],
+      "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,

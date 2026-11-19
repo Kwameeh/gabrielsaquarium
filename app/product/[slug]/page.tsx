@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -277,6 +278,61 @@ export async function generateStaticParams() {
   return Array.from(allSlugs).map((slug) => ({
     slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { data: sanityProduct } = await sanityFetch({
+    query: productQuery,
+    params: { slug },
+  }).catch(() => ({ data: null }));
+  const product = sanityProduct || ALL_PRODUCTS.find((p) => p.slug === slug);
+
+  if (!product) {
+    return {
+      title: "Product | Gabriel's Aquarium",
+    };
+  }
+
+  const img = resolveProductImage(product);
+  const title = `${product.title} | Gabriel's Aquarium Ghana`;
+  const desc =
+    product.description ||
+    `Handcrafted curved-glass aquariums, vibrant live fish, and premium aquatic supplies in Ghana.`;
+
+  return {
+    title,
+    description: desc,
+    openGraph: {
+      title,
+      description: desc,
+      images: img
+        ? [
+            {
+              url: img,
+              alt: product.title,
+            },
+          ]
+        : [
+            {
+              url: '/images/og-image.jpg',
+              width: 1200,
+              height: 630,
+              alt: product.title,
+            },
+          ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: desc,
+      images: img ? [img] : ['/images/og-image.jpg'],
+    },
+  };
 }
 
 export default async function ProductDetailPage({

@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: "Our Work — 1000+ Custom Aquarium Projects Delivered in Ghana",
+  description:
+    "Explore over 1000+ completed custom living reefs, curved glass aquariums, and panoramic wall features installed in homes and offices across Ghana.",
+};
 import { SiteHeader } from '@/components/header/SiteHeader';
 import { Footer } from '@/components/home/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';

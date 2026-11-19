@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: "Aquarium Maintenance & Cleaning Plans in Ghana",
+  description:
+    "Professional residential and commercial aquarium maintenance across Accra and Greater Ghana. Water chemistry balancing, algae control, and health checks.",
+};
 import { SiteHeader } from '@/components/header/SiteHeader';
 import { Footer } from '@/components/home/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';

@@ -43,12 +43,20 @@ async function run() {
   await client
     .patch('siteSettings')
     .setIfMissing({
+      metaTitle: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
+      metaDescription:
+        "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
       heroBadge: "Ghana's Premier Aquarium Specialist",
-      heroHeadline: 'Handcrafted Aquariums & Living Reefs',
+      heroHeadline: 'Your Space Deserves a Living Masterpiece',
       heroSubheadline:
-        'Custom living walls, curved-glass panoramic tanks, vibrant live fish, and professional maintenance across Greater Accra.',
+        'Custom-crafted aquariums and living reefs, designed to transform your space.',
       heroCtaPrimary: 'Browse Tanks',
       heroCtaSecondary: 'Get a Custom Quote',
+      heroExperienceItems: [
+        '12+ Years Experience',
+        '1000+ Projects Delivered',
+        'Fast Turnaround Times',
+      ],
       heroGuaranteeTitle: "Gabriel's Guarantee",
       heroGuaranteeText: 'Live Fish Health & Leak-Free Tank Guarantee',
       trustBadges: [

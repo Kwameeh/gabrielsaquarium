@@ -1,10 +1,18 @@
+import type { Metadata } from 'next';
 import React from 'react';
+
+export const metadata: Metadata = {
+  title: "Contact Us & Request a Custom Aquarium Quote",
+  description:
+    "Contact Gabriel's Aquarium in Accra, Ghana. Fast turnaround times, expert consultations, and WhatsApp inquiries for custom aquariums, live fish, and maintenance.",
+};
 import { SiteHeader } from '@/components/header/SiteHeader';
 import { Footer } from '@/components/home/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { FloatingWhatsApp } from '@/components/whatsapp/FloatingWhatsApp';
 import { ContactForm } from '@/components/contact/ContactForm';
-import { Phone, Mail, Clock, MessageCircle, MapPin } from 'lucide-react';
+import { Phone, Mail, Clock, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppIcon';
 import { waLink } from '@/lib/whatsapp';
 import { sanityFetch } from '@/sanity/lib/live';
 import { settingsQuery, pageQuery } from '@/lib/queries';
@@ -96,9 +104,9 @@ export default async function ContactPage() {
               href={waLink(whatsappNumber, "Hello Gabriel's Aquarium, I'd like to chat.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 rounded-2xl bg-whatsapp hover:bg-whatsapp/90 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
+              className="w-full py-3.5 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.01] active:scale-[0.99]"
             >
-              <MessageCircle className="w-4 h-4 fill-white stroke-none" />
+              <WhatsAppIcon className="w-4 h-4 fill-white" />
               <span>Chat with Gabriel on WhatsApp</span>
             </a>
           </div>

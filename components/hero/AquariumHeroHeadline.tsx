@@ -10,15 +10,25 @@ interface AquariumHeroHeadlineProps {
   subheadline?: string;
   primaryCta?: string;
   secondaryCta?: string;
+  experienceItems?: string[];
 }
+
+const DEFAULT_EXPERIENCE_ITEMS = [
+  '12+ Years Experience',
+  '1000+ Projects Delivered',
+  'Fast Turnaround Times',
+];
 
 export function AquariumHeroHeadline({
   badge = "Ghana's Premier Aquarium Specialist",
-  headline = 'Handcrafted Aquariums & Living Reefs',
-  subheadline = 'Custom living walls, curved-glass panoramic tanks, vibrant live fish, and professional maintenance across Greater Accra.',
+  headline = 'Your Space Deserves a Living Masterpiece',
+  subheadline = 'Custom-crafted aquariums and living reefs, designed to transform your space.',
   primaryCta = 'Browse Tanks',
   secondaryCta = 'Get a Custom Quote',
+  experienceItems,
 }: AquariumHeroHeadlineProps) {
+  const items = experienceItems && experienceItems.length > 0 ? experienceItems : DEFAULT_EXPERIENCE_ITEMS;
+
   return (
     <div
       className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 px-6 select-none"
@@ -61,6 +71,25 @@ export function AquariumHeroHeadline({
             {secondaryCta}
           </a>
         </div>
+
+        {/* Experience Section at the bottom of hero */}
+        {items.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-white/15 w-full max-w-xl pointer-events-auto"
+          >
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 md:gap-8 text-white/95 text-xs sm:text-sm font-semibold tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              {items.map((item, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F8B828] shrink-0 shadow-[0_0_8px_rgba(248,184,40,0.8)]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </motion.div>
     </div>
   );

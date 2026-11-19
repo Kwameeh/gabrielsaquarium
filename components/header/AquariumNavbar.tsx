@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, MessageCircle, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/whatsapp/WhatsAppIcon';
 import { useCart } from '@/lib/cart';
 import { waLink } from '@/lib/whatsapp';
 import { urlFor } from '@/sanity/lib/image';
@@ -184,9 +185,9 @@ export function AquariumNavbar({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 bg-[#0F7B6C] hover:bg-[#0D6D60] text-white text-[11px] font-semibold px-4 py-2 sm:py-2.5 rounded-full shadow-[0_4px_16px_rgba(15,123,108,0.25)] hover:shadow-[0_6px_20px_rgba(15,123,108,0.35)] transition-all hover:scale-105 active:scale-95"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-[11px] font-semibold px-4 py-2 sm:py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.3)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.45)] transition-all hover:scale-105 active:scale-95"
           >
-            <MessageCircle className="w-3.5 h-3.5 fill-white stroke-none" />
+            <WhatsAppIcon className="w-3.5 h-3.5 fill-white" />
             <span>WhatsApp</span>
           </a>
 
@@ -228,9 +229,9 @@ export function AquariumNavbar({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-3 py-2.5 rounded-xl bg-[#0F7B6C] text-white text-xs font-semibold text-center flex items-center justify-center gap-2"
+                className="mt-3 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold text-center flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 fill-white stroke-none" />
+                <WhatsAppIcon className="w-4 h-4 fill-white" />
                 Chat with Gabriel on WhatsApp
               </a>
             </nav>

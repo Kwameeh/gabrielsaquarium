@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/custom-tanks',
     '/maintenance',
     '/our-work',
+    '/gallery',
     '/about',
     '/contact',
     '/cart',
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date('2026-11-10'),
+    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: route === '' ? 1.0 : 0.8,
   }));
