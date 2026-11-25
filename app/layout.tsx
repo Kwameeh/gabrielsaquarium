@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Gabriel's Aquarium",
   },
   description:
-    "Ghana's premier aquarium specialist. Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Greater Accra and Ghana.",
+    "Ghana's premier aquarium specialist. Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Greater Accra and Ghana.",
   keywords: [
     "aquarium Ghana",
     "curved glass fish tanks Accra",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     url: "https://gabrielsaquarium.com",
     title: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
     description:
-      "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+      "Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Ghana.",
     siteName: "Gabriel's Aquarium",
     images: [
       {
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
     description:
-      "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+      "Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Ghana.",
     images: ["/images/og-image.jpg"],
   },
   robots: {

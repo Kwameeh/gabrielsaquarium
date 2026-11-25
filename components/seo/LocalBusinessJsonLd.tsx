@@ -7,7 +7,7 @@ export function LocalBusinessJsonLd() {
     name: "Gabriel's Aquarium",
     slogan: 'Your Space Deserves a Living Masterpiece',
     description:
-      "Ghana's premier aquarium specialist with 12+ years experience and 1000+ projects delivered. Custom-crafted aquariums and living reefs designed to transform your space with fast turnaround times.",
+      "Ghana's premier aquarium specialist with 19+ years experience and 170+ projects delivered. Custom-crafted aquariums and living reefs designed to transform your space with fast turnaround times.",
     url: 'https://gabrielsaquarium.com',
     image: 'https://gabrielsaquarium.com/images/og-image.jpg',
     logo: 'https://gabrielsaquarium.com/logo.png',

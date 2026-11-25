@@ -45,7 +45,7 @@ async function run() {
     .setIfMissing({
       metaTitle: "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece",
       metaDescription:
-        "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+        "Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Ghana.",
       heroBadge: "Ghana's Premier Aquarium Specialist",
       heroHeadline: 'Your Space Deserves a Living Masterpiece',
       heroSubheadline:
@@ -53,9 +53,9 @@ async function run() {
       heroCtaPrimary: 'Browse Tanks',
       heroCtaSecondary: 'Get a Custom Quote',
       heroExperienceItems: [
-        '12+ Years Experience',
-        '1000+ Projects Delivered',
-        'Fast Turnaround Times',
+        '19+ · Years Experience',
+        '170+ · Projects Delivered',
+        'Fast Turnaround · Build & Installation',
       ],
       heroGuaranteeTitle: "Gabriel's Guarantee",
       heroGuaranteeText: 'Live Fish Health & Leak-Free Tank Guarantee',

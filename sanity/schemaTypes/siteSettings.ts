@@ -65,7 +65,7 @@ export const siteSettings = defineType({
       type: 'text',
       rows: 3,
       fieldset: 'seo',
-      initialValue: "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.",
+      initialValue: "Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Ghana.",
       description: 'The preview text shown on search engines and social cards',
     }),
     defineField({
@@ -90,9 +90,9 @@ export const siteSettings = defineType({
       fieldset: 'hero',
       description: 'Trust highlights displayed at the bottom of the hero section',
       initialValue: [
-        '12+ Years Experience',
-        '1000+ Projects Delivered',
-        'Fast Turnaround Times',
+        '19+ · Years Experience',
+        '170+ · Projects Delivered',
+        'Fast Turnaround · Build & Installation',
       ],
     }),
     defineField({ name: 'heroGuaranteeTitle', title: 'Floating Guarantee Badge Title', type: 'string', fieldset: 'hero', initialValue: "Gabriel's Guarantee" }),

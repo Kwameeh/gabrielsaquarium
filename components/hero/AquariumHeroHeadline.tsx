@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, Sparkles } from 'lucide-react';
+import { ArrowDown, Sparkles, Zap } from 'lucide-react';
 
 interface AquariumHeroHeadlineProps {
   badge?: string;
@@ -13,10 +13,121 @@ interface AquariumHeroHeadlineProps {
   experienceItems?: string[];
 }
 
+interface HighlightRule {
+  phrase: string;
+  render: (match: string, key: number) => React.ReactNode;
+}
+
 const DEFAULT_EXPERIENCE_ITEMS = [
-  '12+ Years Experience',
-  '1000+ Projects Delivered',
-  'Fast Turnaround Times',
+  '19+ · Years Experience',
+  '170+ · Projects Delivered',
+  'Fast Turnaround · Build & Installation',
+];
+
+function renderHighlightedText(text: string, rules: HighlightRule[]): React.ReactNode {
+  if (!text) return text;
+
+  const escaped = rules
+    .map((r) => r.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const pattern = new RegExp(`(\\*\\*[^*]+\\*\\*|${escaped})`, 'gi');
+
+  const parts = text.split(pattern);
+  return parts.map((part, index) => {
+    if (!part) return null;
+
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <span key={index} className="text-[#F8B828] font-semibold">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+
+    const matchedRule = rules.find(
+      (rule) => rule.phrase.toLowerCase() === part.toLowerCase()
+    );
+    if (matchedRule) {
+      return matchedRule.render(part, index);
+    }
+
+    return <React.Fragment key={index}>{part}</React.Fragment>;
+  });
+}
+
+function parseExperienceItem(item: string): { lead: string; label: string } {
+  const delimiterMatch = item.split(/\s*[·|]\s*/);
+  if (delimiterMatch.length >= 2) {
+    return {
+      lead: delimiterMatch[0].trim(),
+      label: delimiterMatch.slice(1).join(' · ').trim(),
+    };
+  }
+
+  const numericMatch = item.match(/^(\d+\+)\s+(.+)$/);
+  if (numericMatch) {
+    return {
+      lead: numericMatch[1],
+      label: numericMatch[2],
+    };
+  }
+
+  const fastMatch = item.match(/^(Fast\s+Turnaround)\s+(.+)$/i);
+  if (fastMatch) {
+    return {
+      lead: fastMatch[1],
+      label: fastMatch[2],
+    };
+  }
+
+  return { lead: item, label: '' };
+}
+
+const HEADLINE_RULES: HighlightRule[] = [
+  {
+    phrase: 'Living Masterpiece',
+    render: (match, key) => (
+      <span key={key} className="relative inline-block">
+        <span className="bg-gradient-to-r from-[#F8B828] via-[#FFE28A] to-[#F8B828] bg-clip-text text-transparent font-semibold drop-shadow-[0_2px_18px_rgba(248,184,40,0.35)]">
+          {match}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute left-0 right-0 -bottom-1 h-[3px] rounded-full bg-gradient-to-r from-[#F8B828]/0 via-[#F8B828]/90 to-[#F8B828]/0"
+        />
+      </span>
+    ),
+  },
+];
+
+const SUBHEADLINE_RULES: HighlightRule[] = [
+  {
+    phrase: 'Custom-crafted aquariums',
+    render: (match, key) => (
+      <span key={key} className="text-[#7CE0FF] font-semibold">
+        {match}
+      </span>
+    ),
+  },
+  {
+    phrase: 'living reefs',
+    render: (match, key) => (
+      <span key={key} className="text-[#7CE0FF] font-semibold">
+        {match}
+      </span>
+    ),
+  },
+  {
+    phrase: 'transform your space',
+    render: (match, key) => (
+      <span
+        key={key}
+        className="text-white font-semibold underline decoration-[#F8B828]/85 decoration-2 underline-offset-4"
+      >
+        {match}
+      </span>
+    ),
+  },
 ];
 
 export function AquariumHeroHeadline({
@@ -30,33 +141,30 @@ export function AquariumHeroHeadline({
   const items = experienceItems && experienceItems.length > 0 ? experienceItems : DEFAULT_EXPERIENCE_ITEMS;
 
   return (
-    <div
-      className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 px-6 select-none"
-      aria-hidden="true"
-    >
+    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 px-4 sm:px-6 select-none">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col items-center text-center max-w-4xl"
+        className="flex flex-col items-center text-center max-w-4xl w-full"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 shadow-lg mb-4">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 shadow-lg mb-4">
           <Sparkles className="w-3.5 h-3.5 text-[#F8B828]" />
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-white/90">
+          <span className="text-[11px] font-semibold tracking-wider uppercase text-white/95">
             {badge}
           </span>
         </div>
 
-        <h1 className="text-white font-medium text-[clamp(2.1rem,4.4vw,4.5rem)] tracking-[-0.03em] leading-[1.1] font-heading drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
-          {headline}
+        <h1 className="text-white font-medium text-[clamp(2rem,4.4vw,4.5rem)] tracking-[-0.03em] leading-[1.12] font-heading drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+          {renderHighlightedText(headline, HEADLINE_RULES)}
         </h1>
 
-        <p className="mt-3.5 text-xs sm:text-sm md:text-base text-white/90 max-w-xl font-normal tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
-          {subheadline}
+        <p className="mt-4 text-xs sm:text-sm md:text-base text-white/90 max-w-xl font-normal tracking-wide leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+          {renderHighlightedText(subheadline, SUBHEADLINE_RULES)}
         </p>
 
         {/* Interactive CTA buttons in hero center */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 pointer-events-auto">
+        <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3.5 pointer-events-auto">
           <a
             href="#tanks"
             className="px-6 py-3 rounded-full text-xs font-semibold bg-[#0762BF] text-white hover:bg-[#0652A1] shadow-[0_6px_24px_rgba(7,98,191,0.5)] hover:shadow-[0_8px_32px_rgba(7,98,191,0.7)] transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
@@ -72,21 +180,44 @@ export function AquariumHeroHeadline({
           </a>
         </div>
 
-        {/* Experience Section at the bottom of hero */}
+        {/* Proof & Turnaround Bar at the bottom of hero */}
         {items.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-white/15 w-full max-w-xl pointer-events-auto"
+            className="mt-7 sm:mt-10 w-full max-w-2xl pointer-events-auto"
           >
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-6 md:gap-8 text-white/95 text-xs sm:text-sm font-semibold tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-              {items.map((item, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F8B828] shrink-0 shadow-[0_0_8px_rgba(248,184,40,0.8)]" />
-                  <span>{item}</span>
-                </div>
-              ))}
+            <div className="grid grid-cols-3 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.35)] divide-x divide-white/15">
+              {items.map((item, index) => {
+                const { lead, label } = parseExperienceItem(item);
+                const isTurnaround = /fast|turnaround|rapid|quick/i.test(lead);
+
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-col items-center justify-center px-2 sm:px-5 py-3 sm:py-3.5 text-center"
+                  >
+                    <div
+                      className={`font-heading font-bold tracking-tight flex items-center justify-center gap-1 leading-tight ${
+                        isTurnaround
+                          ? 'text-xs sm:text-base md:text-lg text-[#7CE0FF]'
+                          : 'text-base sm:text-xl md:text-2xl text-[#F8B828]'
+                      }`}
+                    >
+                      {isTurnaround && (
+                        <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F8B828] shrink-0 hidden sm:inline-block" />
+                      )}
+                      <span>{lead}</span>
+                    </div>
+                    {label && (
+                      <span className="mt-0.5 text-[10px] sm:text-xs font-medium text-white/85 leading-snug">
+                        {label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         )}

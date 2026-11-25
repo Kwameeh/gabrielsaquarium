@@ -4,7 +4,7 @@ import React from 'react';
 export const metadata: Metadata = {
   title: "About Us — Ghana's Premier Aquarium Specialist",
   description:
-    "With 12+ years of experience and 1000+ projects delivered, Gabriel's Aquarium crafts living masterpieces across Ghana.",
+    "With 19+ years of experience and 170+ projects delivered, Gabriel's Aquarium crafts living masterpieces across Ghana.",
 };
 import Image from 'next/image';
 import Link from 'next/link';

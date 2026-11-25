@@ -69,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = settings?.metaTitle || "Gabriel's Aquarium — Your Space Deserves a Living Masterpiece";
   const description =
     settings?.metaDescription ||
-    "Custom-crafted aquariums and living reefs, designed to transform your space. 12+ years of experience, 1000+ projects delivered, and fast turnaround times across Ghana.";
+    "Custom-crafted aquariums and living reefs, designed to transform your space. 19+ years of experience, 170+ projects delivered, and fast turnaround times across Ghana.";
 
   let ogImageUrl = 'https://gabrielsaquarium.com/images/og-image.jpg';
   if (settings?.ogImage) {
