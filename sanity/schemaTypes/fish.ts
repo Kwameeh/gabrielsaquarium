@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { FISH_GROUPS } from '../../lib/fishStock';
 import {
   descriptionField,
   featuredField,
@@ -8,6 +9,8 @@ import {
   productGroups,
   slugField,
   titleField,
+  videoFileField,
+  videoUrlField,
 } from './productFields';
 
 export const fish = defineType({
@@ -16,39 +19,59 @@ export const fish = defineType({
   type: 'document',
   groups: productGroups,
   fields: [
-    titleField('Common name'),
-    slugField,
-    priceField,
+    titleField('Fish name'),
     defineField({
-      name: 'soldAs',
-      title: 'Sold as',
+      name: 'stockGroup',
+      title: 'Current fish group',
       type: 'string',
       group: 'basics',
-      initialValue: 'each',
-      description: 'Shown after the price: "each", "per pair", "per group of 6"',
+      description: 'Choose one of the nine groups currently stocked. Only these groups appear in the shop.',
+      options: { list: FISH_GROUPS.map((group) => ({ ...group })) },
+      validation: (rule) => rule.required(),
     }),
+    priceField,
+    soldAsField(),
     inStockField('Available now'),
     imagesField,
+    videoFileField,
     descriptionField,
     featuredField,
+    slugField,
 
-    // Specs
+    // Optional details & specs
+    defineField({
+      name: 'mediaRepresentative',
+      title: 'Photos/video are representative (not current stock)',
+      type: 'boolean',
+      group: 'specs',
+      initialValue: false,
+      description: 'Turn on for licensed reference media. Use your own current-stock photos whenever possible; confirm reuse rights and provide credits for external media.',
+    }),
+    defineField({
+      name: 'category',
+      title: 'Fish group',
+      type: 'string',
+      group: 'specs',
+      options: {
+        list: ['Sharks', 'Goldfish', 'Cleaner Fish', 'Koi', 'Guppy', 'Betta', 'Tetra', 'Oscar'],
+      },
+    }),
     defineField({ name: 'scientificName', title: 'Scientific name', type: 'string', group: 'specs' }),
     defineField({
       name: 'waterType',
       title: 'Water type',
       type: 'string',
       group: 'specs',
+      initialValue: 'Freshwater',
       options: { list: ['Freshwater', 'Marine', 'Brackish'], layout: 'radio' },
-      validation: (r) => r.required(),
     }),
     defineField({
       name: 'careLevel',
       title: 'Care level',
       type: 'string',
       group: 'specs',
+      initialValue: 'Easy',
       options: { list: ['Easy', 'Moderate', 'Advanced'], layout: 'radio' },
-      validation: (r) => r.required(),
     }),
     defineField({
       name: 'temperament',
@@ -83,8 +106,9 @@ export const fish = defineType({
       type: 'text',
       rows: 3,
       group: 'specs',
-      description: 'Tank mates and group size, e.g. "Peaceful. Keep in groups of 6 or more. Avoid fin nippers."',
+      description: 'Tank mates and group size, e.g. "Peaceful. Keep in groups of 6 or more."',
     }),
+    videoUrlField,
     defineField({
       name: 'reefSafe',
       title: 'Reef safe',
@@ -94,5 +118,27 @@ export const fish = defineType({
       hidden: (context) => (context.document as Record<string, unknown> | undefined)?.waterType !== 'Marine',
     }),
   ],
-  preview: { select: { title: 'title', subtitle: 'waterType', media: 'images.0' } },
+  preview: {
+    select: { title: 'title', price: 'price', inStock: 'inStock', media: 'images.0' },
+    prepare({ title, price, inStock, media }) {
+      const priceStr = typeof price === 'number' ? `GHS ${price}` : 'No price';
+      const stockStr = inStock === false ? 'Out of stock' : 'Available';
+      return {
+        title: title ?? 'Untitled Fish',
+        subtitle: `${priceStr} · ${stockStr}`,
+        media,
+      };
+    },
+  },
 });
+
+function soldAsField() {
+  return defineField({
+    name: 'soldAs',
+    title: 'Sold as',
+    type: 'string',
+    group: 'specs',
+    initialValue: 'each',
+    description: 'Shown after the price: "each", "per pair", "group of 6"',
+  });
+}

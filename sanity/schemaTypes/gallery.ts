@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { FISH_GROUPS } from '../../lib/fishStock';
 
 export const gallery = defineType({
   name: 'gallery',
@@ -81,6 +82,18 @@ export const gallery = defineType({
           { title: 'Behind the Scenes', value: 'behind-the-scenes' },
         ],
       },
+    }),
+    defineField({
+      name: 'stockGroup',
+      title: 'Fish group',
+      type: 'string',
+      options: { list: FISH_GROUPS.map((group) => ({ ...group })) },
+      description: 'Required for fish-tagged media to appear on the website. Choose the fish actually shown.',
+      hidden: ({ document }) => !Array.isArray(document?.tags) || !document.tags.includes('fish'),
+      validation: (rule) => rule.custom((value, context) => {
+        const tags = context.document?.tags;
+        return !Array.isArray(tags) || !tags.includes('fish') || !!value || 'Choose a current fish group.';
+      }),
     }),
     defineField({
       name: 'description',

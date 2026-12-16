@@ -196,7 +196,7 @@ export function Footer({
           <div className="flex items-center gap-4">
             <a href="#home" className="hover:text-foreground transition-colors">Back to top ↑</a>
             <span>·</span>
-            <a href="/floema-demo" className="hover:text-foreground transition-colors">Design Archive</a>
+            <Link href="/media-credits" className="hover:text-foreground transition-colors">Media credits</Link>
           </div>
         </div>
       </div>

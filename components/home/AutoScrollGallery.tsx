@@ -1,5 +1,7 @@
 'use client';
 
+import { referenceFishMedia } from '@/lib/fishMedia';
+
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -29,37 +31,37 @@ export const DEFAULT_GALLERY_ITEMS: AutoScrollGalleryItem[] = [
     location: 'East Legon, Accra',
   },
   {
-    id: 'reef-motion-video',
-    title: 'Acropora Reef Ecosystem in Motion',
-    category: 'Marine Reef',
+    id: 'japanese-koi-video',
+    title: 'Japanese Koi (Nishikigoi) in Motion',
+    category: 'Koi',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=800&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
-    location: 'Studio Build',
+    imageUrl: '/images/fish-04-japanese-koi.jpg',
+    videoUrl: '/videos/fish-04-japanese-koi.mp4',
+    location: 'Gabriel Stockroom',
   },
   {
-    id: 'discus-softwater',
-    title: 'Red Turquoise Discus Biotope',
-    category: 'Exotic Fish',
+    id: 'butterfly-koi-photo',
+    title: 'Butterfly Koi (Longfin Koi)',
+    category: 'Koi',
     mediaType: 'image',
-    imageUrl: '/images/fish-04-discus.jpg',
-    location: 'East Legon Residence',
+    imageUrl: '/images/fish-05-butterfly-koi.jpg',
+    location: 'Gabriel Stockroom',
   },
   {
     id: 'kasoa-inwall-reef',
-    title: 'Architectural In-Wall Living Reef',
+    title: 'Architectural In-Wall Feature Tank',
     category: 'Custom Tank',
     mediaType: 'image',
     imageUrl: '/images/project-08-marine-reef-at-home-main.jpg',
     location: 'Trassaco Valley, East Legon',
   },
   {
-    id: 'marine-school-video',
-    title: 'Schooling Marine Fish Ambient Loop',
-    category: 'Marine Life',
+    id: 'goldfish-video',
+    title: 'Fancy Oranda Goldfish Swimming',
+    category: 'Goldfish',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=800&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
+    imageUrl: '/images/fish-02-goldfish.jpg',
+    videoUrl: '/videos/fish-02-goldfish.mp4',
     location: 'Showroom Tank',
   },
   {
@@ -71,12 +73,12 @@ export const DEFAULT_GALLERY_ITEMS: AutoScrollGalleryItem[] = [
     location: 'Airport Residential',
   },
   {
-    id: 'cichlids-malawi',
-    title: 'Lake Malawi Peacock Cichlids',
-    category: 'Freshwater Fish',
+    id: 'bala-shark-photo',
+    title: 'Bala Shark (Freshwater Shark)',
+    category: 'Sharks',
     mediaType: 'image',
-    imageUrl: '/images/fish-10-convict-cichlid.jpg',
-    location: 'Cantonments Project',
+    imageUrl: '/images/fish-01-shark.jpg',
+    location: 'Gabriel Stockroom',
   },
   {
     id: 'kasoa-botanical-5',
@@ -89,69 +91,72 @@ export const DEFAULT_GALLERY_ITEMS: AutoScrollGalleryItem[] = [
 
   // Row 2 items
   {
-    id: 'cardinal-tetras',
-    title: 'Schooling Neon Tetras in Riverbed Flora',
-    category: 'Freshwater Fish',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1576836165612-8bc9b07e7778?q=80&w=800&auto=format&fit=crop',
+    id: 'neon-tetras-video',
+    title: 'Schooling Neon Tetras in Flora',
+    category: 'Neon Tetra',
+    mediaType: 'video',
+    imageUrl: '/images/fish-08-neon-tetra.jpg',
+    videoUrl: '/videos/fish-08-neon-tetra.mp4',
     location: 'Client Setup',
   },
   {
-    id: 'deep-blue-video',
-    title: 'Reef Twilight Luminescence Motion',
-    category: 'Marine Life',
+    id: 'guppy-koi-video',
+    title: 'Koi Guppy (Kohaku Fancy Guppy)',
+    category: 'Guppy Koi',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
-    location: 'Reef Showcase',
+    imageUrl: '/images/fish-06-guppy-koi.jpg',
+    videoUrl: '/videos/fish-06-guppy-koi.mp4',
+    location: 'Gabriel Stockroom',
   },
   {
     id: 'halfmoon-betta',
-    title: 'Royal Blue Halfmoon Betta',
-    category: 'Exotic Fish',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?q=80&w=800&auto=format&fit=crop',
+    title: 'Halfmoon Betta Fish',
+    category: 'Betta Fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-07-betta-fish.jpg',
+    videoUrl: '/videos/fish-07-betta-fish.mp4',
     location: 'Gabriel Stock',
   },
   {
-    id: 'yellow-tang-marine',
-    title: 'Hawaiian Yellow Tang Grazer',
-    category: 'Marine Fish',
+    id: 'oscar-fish-photo',
+    title: 'Tiger Oscar Cichlid',
+    category: 'Oscar Fish',
     mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=800&auto=format&fit=crop',
-    location: 'Reef Ecosystem',
+    imageUrl: '/images/fish-09-oscar-fish.jpg',
+    location: 'Gabriel Stockroom',
   },
   {
     id: 'living-room-centerpiece',
     title: 'Living Room Centerpiece Aquarium',
     category: 'Custom Tank',
     mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop',
+    imageUrl: '/images/project-06-corner-tank-in-a-family-lounge-main.jpg',
     location: 'Ridge, Accra',
   },
   {
-    id: 'bubble-current-video',
-    title: 'High-Flow Silent Sump Filtration',
-    category: 'Filtration',
+    id: 'cleaner-fish-video',
+    title: 'Pleco Algae Eater (Cleaner Fish)',
+    category: 'Cleaner Fish',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=800&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
-    location: 'Engineered Systems',
+    imageUrl: '/images/fish-03-cleaner-fish.jpg',
+    videoUrl: '/videos/fish-03-cleaner-fish.mp4',
+    location: 'Gabriel Stockroom',
   },
   {
-    id: 'clownfish-anemone',
-    title: 'Symbiotic Clownfish Colony',
-    category: 'Marine Reef',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=800&auto=format&fit=crop',
-    location: 'Luxury Villa',
+    id: 'butterfly-koi-video',
+    title: 'Butterfly Koi Pond Display',
+    category: 'Koi',
+    mediaType: 'video',
+    imageUrl: '/images/fish-05-butterfly-koi.jpg',
+    videoUrl: '/videos/fish-05-butterfly-koi.mp4',
+    location: 'Pond Showcase',
   },
   {
     id: 'rimless-cube-planted',
     title: 'Low-Iron Crystal Clear Cube',
     category: 'Custom Tank',
     mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?q=80&w=800&auto=format&fit=crop',
+    imageUrl: '/images/tank-01-nano-cube-30-front.jpg',
     location: 'Office Setup',
   },
 ];
@@ -176,7 +181,7 @@ export function AutoScrollGallery({
   const [activeItem, setActiveItem] = useState<AutoScrollGalleryItem | null>(null);
 
   const resolvedItems: AutoScrollGalleryItem[] = useMemo(() => {
-    if (items && items.length > 0) return items;
+    if (items && items.length > 0) return items.map(referenceFishMedia);
     if (sanityItems && sanityItems.length > 0) {
       return sanityItems.map((s, idx) => {
         let img = DEFAULT_GALLERY_ITEMS[idx % DEFAULT_GALLERY_ITEMS.length]?.imageUrl || '/images/project-01-living-room-feature-tank-main.jpg';
@@ -200,7 +205,7 @@ export function AutoScrollGallery({
         };
       });
     }
-    return DEFAULT_GALLERY_ITEMS;
+    return DEFAULT_GALLERY_ITEMS.map(referenceFishMedia);
   }, [items, sanityItems]);
 
   // Split into 2 rows for opposite scrolling
@@ -364,7 +369,7 @@ export function AutoScrollGallery({
                     autoPlay
                     loop
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 ) : (
                   <Image

@@ -28,6 +28,15 @@
 *.pem
 *.mp4
 !public/videos/aquarium-showcase.mp4
+!public/videos/koi-reference.mp4
+!public/videos/goldfish-reference.mp4
+!public/videos/betta-reference.mp4
+!public/videos/neon-tetra-reference.mp4
+
+# Local-only media review (reuse permission not established)
+/research/fish-media/permission-required/
+/research/fish-media/contact-sheet.jpg
+/public/images/fish-06-guppy-koi.jpg
 
 # debug
 npm-debug.log*

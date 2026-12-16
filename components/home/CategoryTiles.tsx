@@ -31,11 +31,11 @@ export function CategoryTiles({
       colSpan: 'sm:col-span-1 lg:col-span-1',
     },
     {
-      title: 'Live Exotic Fish',
-      subtitle: 'Acclimated freshwater cichlids, discus & marine species',
+      title: 'Live Ornamental Fish',
+      subtitle: 'Japanese & Butterfly Koi, Goldfish, Bettas, Sharks, Neon Tetras & Oscars',
       href: '#fish',
       badge: 'Quarantined',
-      image: '/images/fish-04-discus.jpg',
+      image: '/images/fish-04-japanese-koi.jpg',
       colSpan: 'sm:col-span-1 lg:col-span-1',
     },
     {

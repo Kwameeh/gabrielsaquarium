@@ -7,6 +7,11 @@
 import { createClient } from '@sanity/client';
 import * as fs from 'fs';
 import * as path from 'path';
+import { DEFAULT_FISH } from '../lib/defaultFish';
+
+if (process.env.ALLOW_DEMO_SEED !== 'true') {
+  throw new Error('Legacy demo seeding is disabled to protect live content. Use bun run seed (preview) or bun run seed:fish --apply (drafts only).');
+}
 
 // Read .env.local
 const envPath = path.resolve(process.cwd(), '.env.local');
@@ -64,6 +69,39 @@ async function uploadImage(relPath: string): Promise<string> {
   assetMap[filename] = asset._id;
   console.log(`  ✓ Uploaded ${filename} -> ${asset._id}`);
   return asset._id;
+}
+
+async function uploadVideo(relPath: string): Promise<string> {
+  const fullPath = path.resolve(process.cwd(), relPath);
+  const filename = path.basename(fullPath);
+
+  if (assetMap[filename]) {
+    return assetMap[filename];
+  }
+
+  if (!fs.existsSync(fullPath)) {
+    throw new Error(`Video file not found: ${fullPath}`);
+  }
+
+  console.log(`Uploading video ${filename}...`);
+  const asset = await client.assets.upload('file', fs.createReadStream(fullPath), {
+    filename,
+    contentType: 'video/mp4',
+  });
+
+  assetMap[filename] = asset._id;
+  console.log(`  ✓ Uploaded video ${filename} -> ${asset._id}`);
+  return asset._id;
+}
+
+function sanityFileRef(assetId: string) {
+  return {
+    _type: 'file',
+    asset: {
+      _type: 'reference',
+      _ref: assetId,
+    },
+  };
 }
 
 function sanityImageRef(assetId: string, alt?: string) {
@@ -143,10 +181,10 @@ async function main() {
       _id: 'banner-hero-marine-reefs',
       _type: 'banner',
       placement: 'hero',
-      headline: 'Vibrant Living Coral Reefs & Exotic Marine Life',
-      subtext: 'Turnkey saltwater habitats with whisper-quiet multi-chamber sumps and high-PAR coral spectrum lighting.',
-      image: sanityImageRef(bannerHero3, 'Marine Reef Aquariums'),
-      buttonLabel: 'View Marine Life',
+      headline: 'Healthy Ornamental & Pond Fish in Ghana',
+      subtext: 'Acclimated Japanese Koi, Butterfly Koi, Goldfish, Bettas, Sharks, Neon Tetras, Koi Guppies, Cleaner Fish & Oscars.',
+      image: sanityImageRef(bannerHero3, 'Live Ornamental Fish'),
+      buttonLabel: 'Explore Live Fish',
       buttonLink: '/fish',
       order: 3,
       active: true,
@@ -742,376 +780,213 @@ async function main() {
     }
   }
 
-  // 5. Fish (14 fish species)
-  console.log('\n--- 5. Uploading Fish ---');
-  const fishDefs = [
-    {
-      id: 'fish-01-guppy',
-      legacyId: 'fish-fancy-guppy-trio',
-      title: 'Tuxedo Red Fancy Guppy',
-      slug: 'tuxedo-red-fancy-guppy',
-      scientificName: 'Poecilia reticulata',
-      price: 25,
-      waterType: 'Freshwater',
-      category: 'Livebearer',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 5,
-      minTankLitres: 30,
-      phRange: '6.8 - 7.8',
-      tempRangeC: '22 - 28°C',
-      description: 'Show-grade colorful male fancy guppies with sweeping tuxedo red caudal fins. Hardy, active swimmers ideal for community aquariums in Ghana.',
-      img: 'public/images/fish-01-guppy.jpg',
-    },
-    {
-      id: 'fish-02-betta',
-      legacyId: 'fish-royal-blue-betta',
-      title: 'Royal Blue Halfmoon Betta',
-      slug: 'royal-blue-halfmoon-betta',
-      scientificName: 'Betta splendens',
-      price: 120,
-      waterType: 'Freshwater',
-      category: 'Labyrinth fish',
-      careLevel: 'Easy',
-      temperament: 'Semi-aggressive',
-      diet: 'Carnivore',
-      adultSizeCm: 7,
-      minTankLitres: 15,
-      phRange: '6.5 - 7.5',
-      tempRangeC: '24 - 30°C',
-      description: 'Stunning exhibition-grade halfmoon Betta with full 180-degree fin spread and intense iridescent royal blue coloration.',
-      img: 'public/images/fish-02-betta.jpg',
-    },
-    {
-      id: 'fish-03-angelfish',
-      legacyId: 'fish-angelfish-veiltail',
-      title: 'Silver Veiltail Freshwater Angelfish',
-      slug: 'silver-veiltail-freshwater-angelfish',
-      scientificName: 'Pterophyllum scalare',
-      price: 85,
-      waterType: 'Freshwater',
-      category: 'Cichlid',
-      careLevel: 'Moderate',
-      temperament: 'Semi-aggressive',
-      diet: 'Omnivore',
-      adultSizeCm: 15,
-      minTankLitres: 120,
-      phRange: '6.5 - 7.4',
-      tempRangeC: '24 - 28°C',
-      description: 'Graceful veiltail angelfish with elongated dorsal and ventral fins. Majestic centerpieces for tall planted aquariums.',
-      img: 'public/images/fish-03-angelfish.jpg',
-    },
-    {
-      id: 'fish-04-discus',
-      legacyId: 'fish-red-turquoise-discus',
-      title: 'Red Turquoise Show Discus',
-      slug: 'red-turquoise-show-discus',
-      scientificName: 'Symphysodon aequifasciatus',
-      price: 450,
-      waterType: 'Freshwater',
-      category: 'Cichlid',
-      careLevel: 'Expert',
-      temperament: 'Peaceful',
-      diet: 'Carnivore',
-      adultSizeCm: 16,
-      minTankLitres: 200,
-      phRange: '6.0 - 6.8',
-      tempRangeC: '28 - 31°C',
-      description: 'The king of the aquarium. Acclimated to soft treated water with brilliant metallic turquoise striations over deep red body coloration.',
-      img: 'public/images/fish-04-discus.jpg',
-    },
-    {
-      id: 'fish-05-neon-tetra',
-      legacyId: 'fish-neon-tetra',
-      title: 'Neon Tetra (Schooling Nano)',
-      slug: 'neon-tetra',
-      scientificName: 'Paracheirodon innesi',
-      price: 15,
-      waterType: 'Freshwater',
-      category: 'Tetra / Characin',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 3.5,
-      minTankLitres: 40,
-      phRange: '6.0 - 7.0',
-      tempRangeC: '21 - 26°C',
-      description: 'Classic peaceful schooling fish with glowing iridescent neon blue line and vivid red tail. Best kept in schools of 10 or more.',
-      img: 'public/images/fish-05-neon-tetra.jpg',
-    },
-    {
-      id: 'fish-06-zebra-danio',
-      legacyId: 'fish-zebra-danio',
-      title: 'Zebra Danio Active Swimmer',
-      slug: 'zebra-danio-active-swimmer',
-      scientificName: 'Danio rerio',
-      price: 18,
-      waterType: 'Freshwater',
-      category: 'Cyprinid',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 5,
-      minTankLitres: 40,
-      phRange: '6.5 - 7.5',
-      tempRangeC: '18 - 25°C',
-      description: 'High-energy surface schooling fish with uniform horizontal blue and gold stripes. Exceptionally hardy.',
-      img: 'public/images/fish-06-zebra-danio.jpg',
-    },
-    {
-      id: 'fish-07-oscar',
-      legacyId: 'fish-oscar-tiger',
-      title: 'Red Tiger Oscar Cichlid',
-      slug: 'red-tiger-oscar-cichlid',
-      scientificName: 'Astronotus ocellatus',
-      price: 220,
-      waterType: 'Freshwater',
-      category: 'Cichlid',
-      careLevel: 'Moderate',
-      temperament: 'Aggressive',
-      diet: 'Carnivore',
-      adultSizeCm: 30,
-      minTankLitres: 300,
-      phRange: '6.5 - 7.2',
-      tempRangeC: '23 - 28°C',
-      description: 'Highly intelligent statement cichlid with remarkable personality, recognizing owners at feeding time.',
-      img: 'public/images/fish-07-oscar.jpg',
-    },
-    {
-      id: 'fish-08-fancy-goldfish',
-      legacyId: 'fish-oranda-goldfish',
-      title: 'Red & White Crown Oranda Goldfish',
-      slug: 'red-white-crown-oranda-goldfish',
-      scientificName: 'Carassius auratus',
-      price: 180,
-      waterType: 'Freshwater',
-      category: 'Goldfish',
-      careLevel: 'Moderate',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 18,
-      minTankLitres: 100,
-      phRange: '7.0 - 7.8',
-      tempRangeC: '18 - 24°C',
-      description: 'Prize fancy goldfish displaying a prominent raspberry-like cranial growth (wen) and graceful flowing double finnage.',
-      img: 'public/images/fish-08-fancy-goldfish.jpg',
-    },
-    {
-      id: 'fish-09-bronze-corydoras',
-      legacyId: 'fish-bronze-corydoras',
-      title: 'Bronze Corydoras Bottom Cleaner',
-      slug: 'bronze-corydoras-bottom-cleaner',
-      scientificName: 'Corydoras aeneus',
-      price: 35,
-      waterType: 'Freshwater',
-      category: 'Catfish',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 6,
-      minTankLitres: 50,
-      phRange: '6.5 - 7.5',
-      tempRangeC: '22 - 27°C',
-      description: 'Industrious armored catfish foraging substrate for uneaten food particles. Social and playful in groups.',
-      img: 'public/images/fish-09-bronze-corydoras.jpg',
-    },
-    {
-      id: 'fish-10-convict-cichlid',
-      legacyId: 'fish-lake-malawi-peacock',
-      title: 'African Lake Malawi Peacock Cichlid',
-      slug: 'lake-malawi-peacock-cichlid',
-      scientificName: 'Aulonocara baenschi',
-      price: 150,
-      waterType: 'Freshwater',
-      category: 'Cichlid',
-      careLevel: 'Moderate',
-      temperament: 'Semi-aggressive',
-      diet: 'Omnivore',
-      adultSizeCm: 13,
-      minTankLitres: 180,
-      phRange: '7.8 - 8.6',
-      tempRangeC: '24 - 28°C',
-      description: 'Electric metallic yellow and blue African rift lake cichlid. Vibrant colors requiring hard alkaline water conditions.',
-      img: 'public/images/fish-10-convict-cichlid.jpg',
-    },
-    {
-      id: 'fish-11-bristlenose-pleco',
-      legacyId: 'fish-bristlenose-pleco',
-      title: 'Bristlenose Plecostomus (Algae Eater)',
-      slug: 'bristlenose-plecostomus-algae-eater',
-      scientificName: 'Ancistrus cirrhosus',
-      price: 65,
-      waterType: 'Freshwater',
-      category: 'Catfish',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Herbivore',
-      adultSizeCm: 12,
-      minTankLitres: 80,
-      phRange: '6.5 - 7.5',
-      tempRangeC: '23 - 27°C',
-      description: 'The #1 natural algae cleaning fish for planted tanks. Does not outgrow home aquariums unlike common plecos.',
-      img: 'public/images/fish-11-bristlenose-pleco.jpg',
-    },
-    {
-      id: 'fish-12-platy',
-      legacyId: 'fish-sunset-platy',
-      title: 'Sunset Coral Platy',
-      slug: 'sunset-coral-platy',
-      scientificName: 'Xiphophorus maculatus',
-      price: 22,
-      waterType: 'Freshwater',
-      category: 'Livebearer',
-      careLevel: 'Easy',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 5,
-      minTankLitres: 35,
-      phRange: '7.0 - 8.0',
-      tempRangeC: '21 - 26°C',
-      description: 'Vibrant orange-red peaceful livebearer. Excellent choice for community aquariums and beginner aquarists.',
-      img: 'public/images/fish-12-platy.jpg',
-    },
-    {
-      id: 'fish-13-ocellaris-clownfish',
-      legacyId: 'fish-ocellaris-clownfish',
-      title: 'Ocellaris Clownfish (Nemo)',
-      slug: 'ocellaris-clownfish',
-      scientificName: 'Amphiprion ocellaris',
-      price: 180,
-      waterType: 'Marine',
-      category: 'Saltwater Fish',
-      careLevel: 'Moderate',
-      temperament: 'Peaceful',
-      diet: 'Omnivore',
-      adultSizeCm: 9,
-      minTankLitres: 80,
-      phRange: '8.1 - 8.4',
-      tempRangeC: '24 - 27°C',
-      description: 'Captive-bred hardy saltwater clownfish with bright orange body and white bands with black margins. Pairs with anemones.',
-      img: 'public/images/fish-13-ocellaris-clownfish.jpg',
-    },
-    {
-      id: 'fish-14-royal-gramma',
-      legacyId: 'fish-royal-gramma',
-      title: 'Royal Gramma Basslet',
-      slug: 'royal-gramma-basslet',
-      scientificName: 'Gramma loreto',
-      price: 280,
-      waterType: 'Marine',
-      category: 'Saltwater Fish',
-      careLevel: 'Moderate',
-      temperament: 'Peaceful',
-      diet: 'Carnivore',
-      adultSizeCm: 8,
-      minTankLitres: 100,
-      phRange: '8.1 - 8.4',
-      tempRangeC: '23 - 26°C',
-      description: 'Spectacular two-tone marine basslet with vibrant violet-purple front transitioning sharply to sunny yellow posterior.',
-      img: 'public/images/fish-14-royal-gramma.jpg',
-    },
-  ];
+  // Existing stock and drafts are never deleted automatically.
+  console.log('\n--- 5. Uploading Current Fish Reference Media ---');
 
-  for (const f of fishDefs) {
-    const asset = await uploadImage(f.img);
+  for (const f of DEFAULT_FISH) {
+    const imgRelPath = f.image.replace(/^\//, 'public/');
+    const vidRelPath = f.videoUrl.replace(/^\//, 'public/');
+    const imgAsset = await uploadImage(imgRelPath);
+    const vidAsset = f.videoUrl ? await uploadVideo(vidRelPath) : undefined;
 
     const doc = {
-      _id: f.id,
+      _id: f._id,
       _type: 'fish',
       title: f.title,
       slug: { _type: 'slug', current: f.slug },
+      category: f.category,
+      stockGroup: f.stockGroup,
+      mediaRepresentative: true,
       scientificName: f.scientificName,
       price: f.price,
-      inStock: true,
-      featured: true,
+      soldAs: f.soldAs,
+      inStock: f.inStock,
+      featured: f.featured,
       waterType: f.waterType,
-      category: f.category,
       careLevel: f.careLevel,
       temperament: f.temperament,
       diet: f.diet,
       adultSizeCm: f.adultSizeCm,
+      sizeSold: f.sizeSold,
       minTankLitres: f.minTankLitres,
-      phRange: f.phRange,
-      tempRangeC: f.tempRangeC,
+      waterConditions: f.waterConditions,
+      compatibility: f.compatibility,
       description: f.description,
-      images: [sanityImageRef(asset, f.title)],
+      images: [sanityImageRef(imgAsset, f.title)],
+      ...(vidAsset ? { videoFile: sanityFileRef(vidAsset) } : {}),
+      videoUrl: f.videoUrl,
     };
 
     await client.createOrReplace(doc);
-    console.log(`  ✓ Seeded fish: ${f.id} (${f.title})`);
-
-    // Also update legacy ID if different
-    if (f.legacyId && f.legacyId !== f.id) {
-      await client.patch(f.legacyId).set({
-        images: [sanityImageRef(asset, f.title)],
-      }).commit().catch(() => {});
-    }
+    console.log(`  ✓ Seeded fish: ${f._id} (${f.title})`);
   }
 
-  // Also update remaining legacy fish in Sanity
-  const extraLegacyFish = [
-    { id: 'fish-african-butterfly', img: 'public/images/fish-03-angelfish.jpg' },
-    { id: 'fish-clown-loach', img: 'public/images/fish-09-bronze-corydoras.jpg' },
-    { id: 'fish-kribensis-cichlid', img: 'public/images/fish-10-convict-cichlid.jpg' },
-    { id: 'fish-yellow-tang', img: 'public/images/fish-14-royal-gramma.jpg' },
+  // 6. Gallery items & Videos
+  console.log('\n--- 6. Updating Gallery Items & Fish Videos ---');
+  const deprecatedGalleryIds = [
+    'gallery-coral-reef-motion',
+    'gallery-discus-softwater',
+    'gallery-tropical-school-video',
+    'gallery-malawi-cichlids',
+    'gallery-neon-tetras',
+    'gallery-halfmoon-betta',
+    'gallery-yellow-tang',
   ];
-  for (const ef of extraLegacyFish) {
-    const asset = await uploadImage(ef.img);
-    await client.patch(ef.id).set({
-      images: [sanityImageRef(asset)],
-    }).commit().catch(() => {});
-  }
+  console.log('Retired gallery entries are hidden by storefront filters; no documents deleted.', deprecatedGalleryIds);
 
-  // 6. Gallery items & Video
-  console.log('\n--- 6. Updating Gallery Items & Video ---');
-  let videoAssetRef: any = null;
-  const videoPath = path.resolve(process.cwd(), 'public/videos/aquarium-showcase.mp4');
-  if (fs.existsSync(videoPath)) {
-    console.log('Uploading 4K video asset to Sanity...');
-    const videoAsset = await client.assets.upload('file', fs.createReadStream(videoPath), {
-      filename: 'gabriels-aquarium-video.mp4',
+  const galleryFishDefs = [
+    {
+      _id: 'gallery-japanese-koi-video',
+      title: 'Japanese Koi (Nishikigoi) Swimming',
+      slug: 'japanese-koi-swimming',
+      img: 'public/images/fish-04-japanese-koi.jpg',
+      vid: 'public/videos/fish-04-japanese-koi.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Authentic Japanese Koi swimming gracefully in clear conditioned water.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 2,
+    },
+    {
+      _id: 'gallery-butterfly-koi-video',
+      title: 'Butterfly Koi (Longfin Koi) in Motion',
+      slug: 'butterfly-koi-motion',
+      img: 'public/images/fish-05-butterfly-koi.jpg',
+      vid: 'public/videos/fish-05-butterfly-koi.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Graceful longfin Butterfly Koi displaying sweeping ornamental fins.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 3,
+    },
+    {
+      _id: 'gallery-bala-shark-video',
+      title: 'Bala Shark (Freshwater Shark) Display',
+      slug: 'bala-shark-display',
+      img: 'public/images/fish-01-shark.jpg',
+      vid: 'public/videos/fish-01-shark.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Sleek silver Bala Sharks swimming through a lush planted freshwater aquarium.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 4,
+    },
+    {
+      _id: 'gallery-goldfish-video',
+      title: 'Fancy Oranda Goldfish in Tank',
+      slug: 'fancy-oranda-goldfish-tank',
+      img: 'public/images/fish-02-goldfish.jpg',
+      vid: 'public/videos/fish-02-goldfish.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Healthy Fancy Oranda Goldfish swimming in crystal-clear freshwater.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 5,
+    },
+    {
+      _id: 'gallery-cleaner-fish-video',
+      title: 'Pleco Algae Eater (Cleaner Fish) at Work',
+      slug: 'cleaner-fish-at-work',
+      img: 'public/images/fish-03-cleaner-fish.jpg',
+      vid: 'public/videos/fish-03-cleaner-fish.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Bottom-dwelling cleaner fish keeping aquarium glass spotless.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 6,
+    },
+    {
+      _id: 'gallery-guppy-koi-video',
+      title: 'Koi Guppy (Kohaku Fancy Guppy)',
+      slug: 'koi-guppy-aquarium',
+      img: 'public/images/fish-06-guppy-koi.jpg',
+      vid: 'public/videos/fish-06-guppy-koi.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Vibrant Kohaku-patterned Koi Guppies active in a planted tank.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 7,
+    },
+    {
+      _id: 'gallery-halfmoon-betta-video',
+      title: 'Halfmoon Betta Fish Showcase',
+      slug: 'halfmoon-betta-showcase',
+      img: 'public/images/fish-07-betta-fish.jpg',
+      vid: 'public/videos/fish-07-betta-fish.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Show-grade Betta splendens with flowing finnage in an aquarium setup.',
+      showOnHome: true,
+      showInHero: true,
+      featured: true,
+      order: 8,
+    },
+    {
+      _id: 'gallery-neon-tetras-video',
+      title: 'Schooling Neon Tetras in Flora',
+      slug: 'schooling-neon-tetras-video',
+      img: 'public/images/fish-08-neon-tetra.jpg',
+      vid: 'public/videos/fish-08-neon-tetra.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Glowing school of Neon Tetras moving in synchrony.',
+      showOnHome: true,
+      showInHero: true,
+      featured: false,
+      order: 9,
+    },
+    {
+      _id: 'gallery-oscar-fish-video',
+      title: 'Tiger Oscar Cichlid Showcase',
+      slug: 'tiger-oscar-cichlid-video',
+      img: 'public/images/fish-09-oscar-fish.jpg',
+      vid: 'public/videos/fish-09-oscar-fish.mp4',
+      tags: ['fish', 'freshwater'],
+      description: 'Bold Tiger Oscar cichlid swimming in a spacious display tank.',
+      showOnHome: true,
+      showInHero: false,
+      featured: false,
+      order: 10,
+    },
+  ];
+
+  for (const gf of galleryFishDefs) {
+    const thumbId = await uploadImage(gf.img);
+    const vidId = await uploadVideo(gf.vid);
+    await client.createOrReplace({
+      _id: gf._id,
+      _type: 'gallery',
+      title: gf.title,
+      slug: { _type: 'slug', current: gf.slug },
+      mediaType: 'video',
+      thumbnailImage: sanityImageRef(thumbId, gf.title),
+      videoFile: sanityFileRef(vidId),
+      videoUrl: gf.vid.replace(/^public/, ''),
+      tags: gf.tags,
+      description: gf.description,
+      showOnHome: gf.showOnHome,
+      showInHero: gf.showInHero,
+      featured: gf.featured,
+      order: gf.order,
     });
-    console.log(`  ✓ Uploaded video file asset -> ${videoAsset._id}`);
-    videoAssetRef = {
-      _type: 'file',
-      asset: {
-        _type: 'reference',
-        _ref: videoAsset._id,
-      },
-    };
+    console.log(`  ✓ Seeded gallery fish video: ${gf._id}`);
   }
 
-  const galleryUpdates = [
+  const galleryTankUpdates = [
     { id: 'gallery-kasoa-curved-panoramic', img: 'public/images/project-04-hotel-lobby-curved-tank-main.jpg' },
-    { id: 'gallery-coral-reef-motion', thumb: 'public/images/project-08-marine-reef-at-home-main.jpg', video: true },
-    { id: 'gallery-discus-softwater', img: 'public/images/fish-04-discus.jpg' },
     { id: 'gallery-kasoa-inwall-reef', img: 'public/images/project-08-marine-reef-at-home-main.jpg' },
-    { id: 'gallery-tropical-school-video', thumb: 'public/images/fish-13-ocellaris-clownfish.jpg', video: true },
     { id: 'gallery-iwagumi-stone', img: 'public/images/tank-05-rimless-ultra-clear-100-front.jpg' },
-    { id: 'gallery-malawi-cichlids', img: 'public/images/fish-10-convict-cichlid.jpg' },
     { id: 'gallery-kasoa-nature-haven', img: 'public/images/project-01-living-room-feature-tank-main.jpg' },
-    { id: 'gallery-neon-tetras', img: 'public/images/fish-05-neon-tetra.jpg' },
-    { id: 'gallery-halfmoon-betta', img: 'public/images/fish-02-betta.jpg' },
     { id: 'gallery-living-room-centerpiece', img: 'public/images/project-06-corner-tank-in-a-family-lounge-main.jpg' },
-    { id: 'gallery-yellow-tang', img: 'public/images/fish-14-royal-gramma.jpg' },
   ];
 
-  for (const g of galleryUpdates) {
-    const patch: any = {};
-    if (g.img) {
-      const asset = await uploadImage(g.img);
-      patch.image = sanityImageRef(asset);
-    }
-    if (g.thumb) {
-      const asset = await uploadImage(g.thumb);
-      patch.thumbnailImage = sanityImageRef(asset);
-    }
-    if (g.video && videoAssetRef) {
-      patch.videoFile = videoAssetRef;
-      patch.videoUrl = '/videos/aquarium-showcase.mp4';
-    }
-    await client.patch(g.id).set(patch).commit().catch(() => {});
+  for (const g of galleryTankUpdates) {
+    const asset = await uploadImage(g.img);
+    await client.patch(g.id).set({ image: sanityImageRef(asset) }).commit().catch(() => {});
     console.log(`  ✓ Updated gallery item: ${g.id}`);
   }
 

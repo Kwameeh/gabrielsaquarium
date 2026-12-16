@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Search, X, ArrowRight, Fish, Box, Wrench } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { DEFAULT_FISH } from '@/lib/defaultFish';
 
 interface AquariumSearchModalProps {
   isOpen: boolean;
@@ -13,9 +14,7 @@ const SEARCH_DATABASE = [
   { title: 'Curved Glass Bow-Front Aquarium (120cm)', category: 'Tanks', href: '#tanks', tag: 'Curved Glass' },
   { title: 'Rimless Low-Iron Cube Tank (60cm)', category: 'Tanks', href: '#tanks', tag: 'Ultra-Clear' },
   { title: 'Cabinet Marine Reef Tank with Sump (150cm)', category: 'Tanks', href: '#tanks', tag: 'Reef Ready' },
-  { title: 'Vibrant Discus Fish (Cobalt Blue & Pigeon Blood)', category: 'Fish', href: '#fish', tag: 'Freshwater' },
-  { title: 'Ocellaris Clownfish Pair', category: 'Fish', href: '#fish', tag: 'Marine' },
-  { title: 'African Lake Malawi Cichlids', category: 'Fish', href: '#fish', tag: 'Freshwater' },
+  ...DEFAULT_FISH.map((fish) => ({ title: fish.title, category: 'Fish', href: `/product/${fish.slug}`, tag: fish.category })),
   { title: 'Hikari Cichlid Bio-Gold Pellets', category: 'Supplies', href: '#supplies', tag: 'Feed' },
   { title: 'External Canister Filter 1200 L/H', category: 'Supplies', href: '#supplies', tag: 'Filtration' },
   { title: 'Full-Spectrum Aquatic Plant LED Light', category: 'Supplies', href: '#supplies', tag: 'Lighting' },
@@ -160,13 +159,13 @@ export function AquariumSearchModal({ isOpen, onClose }: AquariumSearchModalProp
                     </div>
                     <ul className="space-y-1.5 text-xs text-muted-foreground">
                       <li>
-                        <a href="#fish" onClick={onClose} className="hover:text-foreground">
-                          Freshwater Community & Cichlids
+                        <a href="/fish" onClick={onClose} className="hover:text-foreground">
+                          Koi, Goldfish &amp; Sharks
                         </a>
                       </li>
                       <li>
-                        <a href="#fish" onClick={onClose} className="hover:text-foreground">
-                          Marine Reef Fish & Inverts
+                        <a href="/fish" onClick={onClose} className="hover:text-foreground">
+                          Bettas, Neon Tetras &amp; Oscars
                         </a>
                       </li>
                       <li>

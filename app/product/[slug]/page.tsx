@@ -14,6 +14,8 @@ import { priceLabel } from '@/lib/whatsapp';
 import { sanityFetch } from '@/sanity/lib/live';
 import { productQuery, relatedQuery, allProductSlugsQuery, settingsQuery } from '@/lib/queries';
 import { urlFor } from '@/sanity/lib/image';
+import { DEFAULT_FISH } from '@/lib/defaultFish';
+import { verifiedProductMedia } from '@/lib/fishMedia';
 import type { Product } from '@/lib/types';
 import { Truck, ShieldCheck, ArrowLeft } from 'lucide-react';
 
@@ -35,7 +37,7 @@ function resolveProductImage(product: Product): string {
     case 'tank':
       return '/images/tank-08-curved-corner-120-front.jpg';
     case 'fish':
-      return '/images/fish-04-discus.jpg';
+      return '/images/fish-photo-pending.svg';
     case 'feed':
       return 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=900&auto=format&fit=crop';
     case 'accessory':
@@ -146,76 +148,7 @@ const ALL_PRODUCTS: Product[] = [
   },
 
   // Fish
-  {
-    _id: 'fish-discus-blue',
-    _type: 'fish',
-    title: 'Cobalt Blue Discus Specimen',
-    slug: 'cobalt-blue-discus',
-    price: 320,
-    purchaseType: 'buy',
-    soldAs: 'each',
-    image: 'https://images.unsplash.com/photo-1520315342629-6ea920342047?q=80&w=800&auto=format&fit=crop',
-    images: ['https://images.unsplash.com/photo-1520315342629-6ea920342047?q=80&w=800&auto=format&fit=crop'],
-    description:
-      'Known as the "King of the Aquarium", these premium Cobalt Blue Discus are bred in disease-free facilities, rigorously quarantined, and eating readily in Ghanaian water conditions.',
-    scientificName: 'Symphysodon aequifasciatus',
-    waterType: 'Freshwater',
-    careLevel: 'Moderate',
-    temperament: 'Peaceful',
-    diet: 'Carnivore / Omnivore',
-    adultSizeCm: 15,
-    sizeSold: '6 to 7 cm',
-    minTankLitres: 200,
-    waterConditions: '28 to 30 °C, pH 6.0 to 7.0',
-    compatibility: 'Peaceful community fish. Best kept in groups of 5+ with peaceful tetras and Corydoras.',
-  },
-  {
-    _id: 'fish-clownfish-pair',
-    _type: 'fish',
-    title: 'Ocellaris Clownfish Pair (True Percula)',
-    slug: 'ocellaris-clownfish-pair',
-    price: 450,
-    purchaseType: 'buy',
-    soldAs: 'per pair',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop',
-    images: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop'],
-    description:
-      'A bonded pair of captive-bred Ocellaris clownfish. Bold, curious, and well-suited for both beginner nano reefs and mature coral tanks.',
-    scientificName: 'Amphiprion ocellaris',
-    waterType: 'Marine',
-    careLevel: 'Easy',
-    temperament: 'Peaceful',
-    diet: 'Omnivore',
-    adultSizeCm: 9,
-    sizeSold: '3 to 4 cm',
-    minTankLitres: 80,
-    reefSafe: 'Yes',
-    waterConditions: '24 to 26 °C, Salinity 1.025, pH 8.1 to 8.4',
-    compatibility: 'Reef safe. Highly compatible with anemones, soft corals, and peaceful reef fish.',
-  },
-  {
-    _id: 'fish-lake-malawi-cichlid',
-    _type: 'fish',
-    title: 'Electric Yellow Labidochromis Cichlid',
-    slug: 'electric-yellow-cichlid',
-    price: 85,
-    purchaseType: 'buy',
-    soldAs: 'each',
-    image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop',
-    images: ['https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop'],
-    description:
-      'Vibrant electric yellow African cichlid from Lake Malawi. One of the most peaceful mbuna species, bringing vivid color to hard-water rock aquariums.',
-    scientificName: 'Labidochromis caeruleus',
-    waterType: 'Freshwater',
-    careLevel: 'Easy',
-    temperament: 'Semi-aggressive',
-    diet: 'Omnivore',
-    adultSizeCm: 10,
-    sizeSold: '4 to 5 cm',
-    minTankLitres: 120,
-    waterConditions: '24 to 27 °C, pH 7.8 to 8.6',
-    compatibility: 'Keep with other Lake Malawi mbuna cichlids. Provide rock caves.',
-  },
+  ...DEFAULT_FISH,
 
   // Feeds & Supplies
   {
@@ -290,7 +223,7 @@ export async function generateMetadata({
     query: productQuery,
     params: { slug },
   }).catch(() => ({ data: null }));
-  const product = sanityProduct || ALL_PRODUCTS.find((p) => p.slug === slug);
+  const product = verifiedProductMedia(sanityProduct || ALL_PRODUCTS.find((p) => p.slug === slug));
 
   if (!product) {
     return {
@@ -348,7 +281,7 @@ export default async function ProductDetailPage({
     sanityFetch({ query: productQuery, params: { slug } }).catch(() => ({ data: null })),
     sanityFetch({ query: settingsQuery }).catch(() => ({ data: null })),
   ]);
-  const product = sanityProduct || ALL_PRODUCTS.find((p) => p.slug === slug);
+  const product = verifiedProductMedia(sanityProduct || ALL_PRODUCTS.find((p) => p.slug === slug));
 
   if (!product) {
     notFound();
@@ -384,8 +317,8 @@ export default async function ProductDetailPage({
 
         {/* Product Details Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Left Column: Image Display */}
-          <div className="lg:col-span-7">
+          {/* Left Column: Image & Optional Video Display */}
+          <div className="lg:col-span-7 space-y-4">
             <div className="relative aspect-4/3 w-full rounded-3xl overflow-hidden border border-border shadow-md bg-slate-900">
               <Image
                 src={mainImage}
@@ -400,6 +333,29 @@ export default async function ProductDetailPage({
                 </span>
               </div>
             </div>
+
+            {product._type === 'fish' && (
+              <p className="text-xs text-muted-foreground">Reference photos may show a different variety from current stock. <Link href="/media-credits" className="underline">Media credits</Link>. Ask us for current photos before ordering.</p>
+            )}
+
+            {(product.videoFileUrl || product.videoUrl) && (
+              <div className="rounded-3xl overflow-hidden border border-border shadow-sm bg-slate-950">
+                <div className="px-4 py-2.5 border-b border-white/10 flex items-center justify-between text-xs text-white/80">
+                  <span className="font-semibold">Fish &amp; Product Video</span>
+                  <span className="text-[11px] text-white/50">{product.mediaRepresentative ? 'Representative footage, not current stock' : 'Ask us about current stock'}</span>
+                </div>
+                <video
+                  src={product.videoFileUrl || product.videoUrl}
+                  poster={mainImage}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  className="w-full aspect-video object-contain"
+                />
+              </div>
+            )}
           </div>
 
           {/* Right Column: Title, Price, Description, Actions */}
@@ -427,7 +383,7 @@ export default async function ProductDetailPage({
 
             {/* Actions: Add to cart or WhatsApp inquiry */}
             <div className="pt-2">
-              <ProductActions product={product} />
+              <ProductActions product={product} whatsappNumber={whatsappNumber} />
             </div>
 
             {/* Trust badges */}

@@ -51,10 +51,10 @@ export const tank = defineType({
     descriptionField,
     featuredField,
 
-    // Specs
-    defineField({ name: 'lengthCm', title: 'Length (cm)', type: 'number', group: 'specs', validation: (r) => r.required().min(1) }),
-    defineField({ name: 'widthCm', title: 'Width / depth (cm)', type: 'number', group: 'specs', validation: (r) => r.required().min(1) }),
-    defineField({ name: 'heightCm', title: 'Height (cm)', type: 'number', group: 'specs', validation: (r) => r.required().min(1) }),
+    // Specs (optional)
+    defineField({ name: 'lengthCm', title: 'Length (cm)', type: 'number', group: 'specs', validation: (r) => r.min(1) }),
+    defineField({ name: 'widthCm', title: 'Width / depth (cm)', type: 'number', group: 'specs', validation: (r) => r.min(1) }),
+    defineField({ name: 'heightCm', title: 'Height (cm)', type: 'number', group: 'specs', validation: (r) => r.min(1) }),
     defineField({ name: 'volumeLitres', title: 'Volume (litres)', type: 'number', group: 'specs' }),
     defineField({
       name: 'shape',

@@ -62,7 +62,7 @@ export function ProductActions({
     window.open(waLink(whatsappNumber, text), '_blank');
   };
 
-  if (product.purchaseType === 'buy' && product.price) {
+  if (product.purchaseType === 'buy' && product.price && product.inStock !== false) {
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-3">
@@ -108,7 +108,20 @@ export function ProductActions({
     );
   }
 
-  // Inquiry mode
+  if (product._type !== 'tank') {
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-muted-foreground">
+          {product.inStock === false ? 'Currently unavailable. Ask about the next arrival.' : 'Confirm current stock, size and price with us before ordering.'}
+        </p>
+        <button type="button" onClick={handleAskQuestion} className="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white bg-whatsapp hover:bg-whatsapp/90 flex items-center justify-center gap-2">
+          <MessageSquare className="w-4 h-4" /> Ask on WhatsApp
+        </button>
+      </div>
+    );
+  }
+
+  // Custom tank inquiry mode
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-4 shadow-xs">
       <div>

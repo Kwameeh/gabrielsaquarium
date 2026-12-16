@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "bun run scripts/upload-and-seed-images.ts",
+    "seed": "bun --env-file=.env.local run scripts/prepare-fish-stock.ts",
+    "seed:fish": "bun --env-file=.env.local run scripts/prepare-fish-stock.ts",
+    "test:stock": "bun test tests/fish-stock.test.ts",
     "seed:basic": "bun run scripts/seed.ts",
     "seed:pages": "bun run scripts/seed-pages-and-copy.ts"
   },

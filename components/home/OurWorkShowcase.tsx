@@ -61,13 +61,13 @@ const PROJECTS: ProjectItem[] = [
     description: 'Turnkey commercial installation with automated water dosing and scheduled bi-weekly care.',
   },
   {
-    id: 'east-legon-discus-showcase',
-    title: 'Pristine Softwater Discus Showcase',
+    id: 'east-legon-koi-showcase',
+    title: 'Pristine Freshwater Koi & Community Showcase',
     location: 'East Legon, Accra',
     clientType: 'Private Residence',
     tankSize: '160 x 55 x 65 cm · 572L',
     image: '/images/project-07-meeting-room-wall-tank-main.jpg',
-    description: 'Manzanita driftwood hardscape with wild-type Heckel and Blue Diamond Discus specimens.',
+    description: 'Manzanita driftwood hardscape with Japanese Koi, Neon Tetras, and Cleaner Fish in East Legon.',
   },
 ];
 

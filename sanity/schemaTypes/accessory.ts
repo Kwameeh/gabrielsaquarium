@@ -17,11 +17,15 @@ export const accessory = defineType({
   groups: productGroups,
   fields: [
     titleField('Product name'),
-    slugField,
+    priceField,
+    inStockField(),
+    imagesField,
+    descriptionField,
     defineField({
       name: 'category',
       type: 'string',
       group: 'basics',
+      initialValue: 'Other',
       options: {
         list: [
           'Filtration',
@@ -34,14 +38,10 @@ export const accessory = defineType({
           'Other',
         ],
       },
-      validation: (r) => r.required(),
     }),
     defineField({ name: 'brand', type: 'string', group: 'basics' }),
-    priceField,
-    inStockField(),
-    imagesField,
-    descriptionField,
     featuredField,
+    slugField,
 
     // Specs
     defineField({

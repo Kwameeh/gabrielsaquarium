@@ -20,7 +20,7 @@ const TESTIMONIALS = [
     name: 'Kojo Bempong',
     role: 'Aquarist & Hobbyist, Ghana',
     quote:
-      'The healthiest discus and African cichlids I have found in Ghana. Gabriel knows his water chemistry and always provides honest advice.',
+      'The healthiest Koi, Oscars, and Neon Tetras I have found in Ghana. Gabriel knows his water chemistry and always provides honest advice.',
   },
 ];
 

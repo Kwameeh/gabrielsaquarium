@@ -24,7 +24,7 @@ function getProductImageUrl(product: Product): string {
     case 'tank':
       return '/images/tank-08-curved-corner-120-front.jpg';
     case 'fish':
-      return '/images/fish-04-discus.jpg';
+      return '/images/fish-photo-pending.svg';
     case 'feed':
       return 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=800&auto=format&fit=crop';
     case 'accessory':
@@ -59,7 +59,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="absolute bottom-3 right-3">
           <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-black/60 text-white backdrop-blur-xs">
-            {product.purchaseType === 'buy' ? 'Buy Online' : 'Enquire First'}
+            {product.inStock === false ? 'Out of stock' : product.purchaseType === 'buy' && product.price ? 'Order on WhatsApp' : 'Enquire First'}
           </span>
         </div>
       </Link>
@@ -87,7 +87,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           </div>
 
-          {product.purchaseType === 'buy' && product.price ? (
+          {product.purchaseType === 'buy' && product.price && product.inStock !== false ? (
             <button
               type="button"
               onClick={() =>

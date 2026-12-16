@@ -17,23 +17,22 @@ export const feed = defineType({
   groups: productGroups,
   fields: [
     titleField('Product name'),
-    slugField,
-    defineField({ name: 'brand', type: 'string', group: 'basics', validation: (r) => r.required() }),
-    defineField({
-      name: 'packSize',
-      title: 'Pack size',
-      type: 'string',
-      group: 'basics',
-      description: 'e.g. "100 g". Different pack sizes are separate products so each has its own price.',
-      validation: (r) => r.required(),
-    }),
     priceField,
     inStockField(),
     imagesField,
     descriptionField,
     featuredField,
+    defineField({ name: 'brand', type: 'string', group: 'basics', description: 'Optional brand name, e.g. Hikari, Sera' }),
+    defineField({
+      name: 'packSize',
+      title: 'Pack size (optional)',
+      type: 'string',
+      group: 'basics',
+      description: 'e.g. "100 g"',
+    }),
+    slugField,
 
-    // Specs
+    // Specs (optional)
     defineField({
       name: 'foodType',
       title: 'Food type',
@@ -52,7 +51,6 @@ export const feed = defineType({
           'Liquid / fry food',
         ],
       },
-      validation: (r) => r.required(),
     }),
     defineField({
       name: 'sinking',

@@ -1,5 +1,7 @@
 'use client';
 
+import { referenceFishMedia } from '@/lib/fishMedia';
+
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,66 +33,103 @@ export const FALLBACK_GALLERY_DATA: GalleryGridItem[] = [
     tankSize: '120 x 45 x 65 cm · 350L',
   },
   {
-    id: 'coral-reef-video',
-    title: 'Acropora & Soft Corals Living Reef Motion',
-    category: 'marine',
+    id: 'japanese-koi-video',
+    title: 'Japanese Koi (Nishikigoi) Swimming',
+    category: 'fish',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=900&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
-    description: '4K video footage of thriving acropora, euphillia corals, and clownfish in high-spec reef system.',
+    imageUrl: '/images/fish-04-japanese-koi.jpg',
+    videoUrl: '/videos/fish-04-japanese-koi.mp4',
+    description: 'Vibrant Japanese Koi swimming gracefully in clear conditioned water.',
     location: 'Gabriel Showroom',
-    tankSize: '150 x 60 x 60 cm',
+    tankSize: 'Pond & Large Tank',
   },
   {
-    id: 'discus-softwater-biotope',
-    title: 'Red Turquoise Discus Softwater Display',
+    id: 'butterfly-koi-video',
+    title: 'Butterfly Koi (Longfin Koi) in Motion',
     category: 'fish',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1520315342629-6ea920342047?q=80&w=900&auto=format&fit=crop',
-    description: 'Showcasing acclimated Heckel & Red Turquoise discus in Amazonian driftwood biotope with soft RO water conditioning.',
-    location: 'East Legon Residence',
-    tankSize: '160 x 55 x 65 cm · 572L',
-  },
-  {
-    id: 'kasoa-inwall-living-reef',
-    title: 'Architectural In-Wall Living Reef',
-    category: 'custom-tanks',
-    mediaType: 'image',
-    imageUrl: '/images/project-08-marine-reef-at-home-main.jpg',
-    description: 'Flush in-wall installation with rear maintenance room, dual protein skimmers, and full automation.',
-    location: 'Trassaco Valley, East Legon',
-    tankSize: '150 x 50 x 70 cm · 525L',
-  },
-  {
-    id: 'tropical-school-video',
-    title: 'Vibrant Schooling Reef Life in Motion',
-    category: 'marine',
     mediaType: 'video',
-    imageUrl: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?q=80&w=900&auto=format&fit=crop',
-    videoUrl: '/videos/aquarium-showcase.mp4',
-    description: 'Underwater loop of schooling marine tangs and anthias swimming gracefully across live rock formations.',
-    location: 'Ridge Corporate Lounge',
-    tankSize: '200 x 70 x 75 cm',
+    imageUrl: '/images/fish-05-butterfly-koi.jpg',
+    videoUrl: '/videos/fish-05-butterfly-koi.mp4',
+    description: 'Flowing longfin Butterfly Koi with striking ornamental patterns.',
+    location: 'Gabriel Showroom',
+    tankSize: 'Pond & Large Tank',
   },
   {
-    id: 'iwagumi-stone-aquascape',
-    title: 'Nature Planted Aquascape with Iwagumi Stones',
-    category: 'freshwater',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=900&auto=format&fit=crop',
-    description: 'Seiryu stone layout with vibrant Monte Carlo carpet and pressurized CO2 dosing for pristine plant pearling.',
-    location: 'Airport Residential',
-    tankSize: '90 x 45 x 45 cm · 182L',
-  },
-  {
-    id: 'malawi-peacock-cichlids',
-    title: 'Lake Malawi African Cichlid Sanctuary',
+    id: 'bala-shark-video',
+    title: 'Bala Shark (Freshwater Aquarium Shark)',
     category: 'fish',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=900&auto=format&fit=crop',
-    description: 'Rocky cave habitat housing over 40 colorful African peacock cichlids with natural limestone buffer.',
-    location: 'Cantonments Project',
-    tankSize: '180 x 60 x 60 cm · 648L',
+    mediaType: 'video',
+    imageUrl: '/images/fish-01-shark.jpg',
+    videoUrl: '/videos/fish-01-shark.mp4',
+    description: 'Sleek silver Bala Shark gliding through a planted freshwater display tank.',
+    location: 'Gabriel Stockroom',
+    tankSize: '250L+ Freshwater',
+  },
+  {
+    id: 'goldfish-video',
+    title: 'Fancy Oranda Goldfish in Tank',
+    category: 'fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-02-goldfish.jpg',
+    videoUrl: '/videos/fish-02-goldfish.mp4',
+    description: 'Healthy Fancy Oranda Goldfish actively swimming in clear freshwater.',
+    location: 'Gabriel Stockroom',
+    tankSize: '100L+ Setup',
+  },
+  {
+    id: 'cleaner-fish-video',
+    title: 'Pleco Algae Eater (Cleaner Fish)',
+    category: 'fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-03-cleaner-fish.jpg',
+    videoUrl: '/videos/fish-03-cleaner-fish.mp4',
+    description: 'Hardworking bottom cleaner fish keeping aquarium glass and decor clean.',
+    location: 'Gabriel Stockroom',
+    tankSize: '120L+ Freshwater',
+  },
+  {
+    id: 'guppy-koi-video',
+    title: 'Koi Guppy (Kohaku Fancy Guppy)',
+    category: 'fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-06-guppy-koi.jpg',
+    videoUrl: '/videos/fish-06-guppy-koi.mp4',
+    description: 'Colorful Koi Guppies swimming in a lush community aquarium.',
+    location: 'Gabriel Stockroom',
+    tankSize: '30L+ Community',
+  },
+  {
+    id: 'betta-fish-video',
+    title: 'Halfmoon Betta Fish Showcase',
+    category: 'fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-07-betta-fish.jpg',
+    videoUrl: '/videos/fish-07-betta-fish.mp4',
+    description: 'Vibrant Halfmoon Betta fish displaying full flowing finnage.',
+    location: 'Gabriel Stockroom',
+    tankSize: 'Nano 27L Cube',
+  },
+  {
+    id: 'neon-tetra-video',
+    title: 'Schooling Neon Tetras in Flora',
+    category: 'freshwater',
+    mediaType: 'video',
+    imageUrl: '/images/fish-08-neon-tetra.jpg',
+    videoUrl: '/videos/fish-08-neon-tetra.mp4',
+    description: 'Healthy community tank with glowing schooling Neon Tetras.',
+    location: 'Private Villa',
+    tankSize: '100 x 40 x 45 cm',
+  },
+  {
+    id: 'oscar-fish-video',
+    title: 'Tiger Oscar Cichlid Showcase',
+    category: 'fish',
+    mediaType: 'video',
+    imageUrl: '/images/fish-09-oscar-fish.jpg',
+    videoUrl: '/videos/fish-09-oscar-fish.mp4',
+    description: 'Bold, intelligent Tiger Oscar in a large freshwater display aquarium.',
+    location: 'Gabriel Stockroom',
+    tankSize: '250L+ Setup',
   },
   {
     id: 'kasoa-nature-haven',
@@ -103,52 +142,22 @@ export const FALLBACK_GALLERY_DATA: GalleryGridItem[] = [
     tankSize: '120 x 50 x 50 cm · 300L',
   },
   {
-    id: 'schooling-neon-tetras',
-    title: 'Neon & Cardinal Tetras Riverbed Community',
-    category: 'freshwater',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1576836165612-8bc9b07e7778?q=80&w=900&auto=format&fit=crop',
-    description: 'Healthy community tank with over 80 schooling tetras moving in synchrony above soft river substrate.',
-    location: 'Private Villa',
-    tankSize: '100 x 40 x 45 cm',
-  },
-  {
-    id: 'royal-blue-betta',
-    title: 'Royal Blue Halfmoon Betta Specimen',
-    category: 'fish',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?q=80&w=900&auto=format&fit=crop',
-    description: 'Hand-picked show-grade Betta splendens with 180-degree caudal fin spread, quarantine-tested and acclimated.',
-    location: 'Gabriel Stockroom',
-    tankSize: 'Nano 30L Cube',
-  },
-  {
     id: 'living-room-centerpiece-build',
     title: 'Modern Timber Cabinet Living Room Centerpiece',
     category: 'custom-tanks',
     mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=900&auto=format&fit=crop',
+    imageUrl: '/images/project-06-corner-tank-in-a-family-lounge-main.jpg',
     description: 'Solid moisture-resistant hardwood cabinet with integrated LED lighting hood and hidden piping passages.',
     location: 'East Legon Hills',
     tankSize: '180 x 55 x 70 cm · 693L',
   },
-  {
-    id: 'clownfish-symbiosis',
-    title: 'Ocellaris Clownfish in Sea Anemone',
-    category: 'marine',
-    mediaType: 'image',
-    imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?q=80&w=900&auto=format&fit=crop',
-    description: 'Healthy captive-bred clownfish pair hosting a thriving bubble-tip anemone under marine full-spectrum LEDs.',
-    location: 'Gabriel Marine Lab',
-    tankSize: '60L Marine Cube',
-  },
 ];
 
+// Legacy demo entries are normalized before display.
 const CATEGORIES = [
   { id: 'all', label: 'All Media' },
   { id: 'custom-tanks', label: 'Custom Tanks' },
   { id: 'fish', label: 'Live Fish' },
-  { id: 'marine', label: 'Marine & Coral' },
   { id: 'freshwater', label: 'Freshwater Plants' },
   { id: 'video', label: 'Videos Only' },
 ];
@@ -165,7 +174,7 @@ export function GalleryGrid({
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedItem, setSelectedItem] = useState<GalleryGridItem | null>(null);
 
-  const displayList = items.length > 0 ? items : FALLBACK_GALLERY_DATA;
+  const displayList = useMemo(() => (items.length > 0 ? items : FALLBACK_GALLERY_DATA).map(referenceFishMedia), [items]);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'all') return displayList;
@@ -290,7 +299,7 @@ export function GalleryGrid({
                     autoPlay
                     loop
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 ) : (
                   <Image

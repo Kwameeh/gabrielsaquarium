@@ -138,11 +138,11 @@ export default async function Home() {
 
   const heroVideoItem = heroItems?.find((item: any) => item.mediaType === 'video');
   const candidateVideoUrl = heroVideoItem?.videoFileUrl || heroVideoItem?.videoUrl;
-  // Use optimized local video (2.1MB with faststart) instead of the 45.7MB uncompressed CDN file
+  // Use reviewed reference footage instead of unverified legacy demo clips.
   const heroVideoUrl =
-    candidateVideoUrl && !candidateVideoUrl.includes('51558fa95dd82f9f28eedabc19fe690aaf58381c')
+    candidateVideoUrl && !candidateVideoUrl.startsWith('/videos/fish-') && !candidateVideoUrl.includes('51558fa95dd82f9f28eedabc19fe690aaf58381c')
       ? candidateVideoUrl
-      : '/videos/aquarium-showcase.mp4';
+      : '/videos/goldfish-reference.mp4';
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-highlight selection:text-highlight-foreground">

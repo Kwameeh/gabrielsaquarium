@@ -38,7 +38,10 @@ function renderHighlightedText(text: string, rules: HighlightRule[]): React.Reac
 
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <span key={index} className="text-[#F8B828] font-semibold">
+        <span
+          key={index}
+          className="inline-block bg-[#F8B828] text-[#031A44] font-semibold px-2 py-0.5 rounded-none"
+        >
           {part.slice(2, -2)}
         </span>
       );
@@ -87,14 +90,11 @@ const HEADLINE_RULES: HighlightRule[] = [
   {
     phrase: 'Living Masterpiece',
     render: (match, key) => (
-      <span key={key} className="relative inline-block">
-        <span className="bg-gradient-to-r from-[#F8B828] via-[#FFE28A] to-[#F8B828] bg-clip-text text-transparent font-semibold drop-shadow-[0_2px_18px_rgba(248,184,40,0.35)]">
-          {match}
-        </span>
-        <span
-          aria-hidden="true"
-          className="absolute left-0 right-0 -bottom-1 h-[3px] rounded-full bg-gradient-to-r from-[#F8B828]/0 via-[#F8B828]/90 to-[#F8B828]/0"
-        />
+      <span
+        key={key}
+        className="inline-block bg-[#F8B828] text-[#031A44] font-semibold px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-none shadow-[0_6px_24px_rgba(248,184,40,0.4)] leading-[1.08] align-baseline"
+      >
+        {match}
       </span>
     ),
   },
@@ -104,7 +104,10 @@ const SUBHEADLINE_RULES: HighlightRule[] = [
   {
     phrase: 'Custom-crafted aquariums',
     render: (match, key) => (
-      <span key={key} className="text-[#7CE0FF] font-semibold">
+      <span
+        key={key}
+        className="inline-block bg-[#0762BF]/80 border border-[#7CE0FF]/50 text-white font-semibold px-2 py-0.5 rounded-none shadow-sm"
+      >
         {match}
       </span>
     ),
@@ -112,7 +115,10 @@ const SUBHEADLINE_RULES: HighlightRule[] = [
   {
     phrase: 'living reefs',
     render: (match, key) => (
-      <span key={key} className="text-[#7CE0FF] font-semibold">
+      <span
+        key={key}
+        className="inline-block bg-[#0762BF]/80 border border-[#7CE0FF]/50 text-white font-semibold px-2 py-0.5 rounded-none shadow-sm"
+      >
         {match}
       </span>
     ),
@@ -122,7 +128,7 @@ const SUBHEADLINE_RULES: HighlightRule[] = [
     render: (match, key) => (
       <span
         key={key}
-        className="text-white font-semibold underline decoration-[#F8B828]/85 decoration-2 underline-offset-4"
+        className="inline-block bg-[#F8B828]/20 border border-[#F8B828]/60 text-[#FFE28A] font-semibold px-2 py-0.5 rounded-none"
       >
         {match}
       </span>
@@ -159,7 +165,7 @@ export function AquariumHeroHeadline({
           {renderHighlightedText(headline, HEADLINE_RULES)}
         </h1>
 
-        <p className="mt-4 text-xs sm:text-sm md:text-base text-white/90 max-w-xl font-normal tracking-wide leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
+        <p className="mt-4 text-xs sm:text-sm md:text-base text-white/90 max-w-xl font-normal tracking-wide leading-[1.9] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
           {renderHighlightedText(subheadline, SUBHEADLINE_RULES)}
         </p>
 
@@ -188,7 +194,7 @@ export function AquariumHeroHeadline({
             transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="mt-7 sm:mt-10 w-full max-w-2xl pointer-events-auto"
           >
-            <div className="grid grid-cols-3 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.35)] divide-x divide-white/15">
+            <div className="grid grid-cols-3 rounded-none bg-black/45 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.35)] divide-x divide-white/15">
               {items.map((item, index) => {
                 const { lead, label } = parseExperienceItem(item);
                 const isTurnaround = /fast|turnaround|rapid|quick/i.test(lead);

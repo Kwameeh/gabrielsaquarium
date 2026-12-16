@@ -29,6 +29,9 @@ export type Product = {
   warranty?: string;
 
   // fish
+  stockGroup?: string;
+  mediaRepresentative?: boolean;
+  category?: string;
   soldAs?: string;
   scientificName?: string;
   waterType?: string;
@@ -41,6 +44,8 @@ export type Product = {
   waterConditions?: string;
   compatibility?: string;
   reefSafe?: string;
+  videoUrl?: string;
+  videoFileUrl?: string;
 
   // feed
   brand?: string;
@@ -54,7 +59,6 @@ export type Product = {
   feedingGuide?: string;
 
   // accessory
-  category?: string;
   specs?: { label: string; value: string }[];
   whatsIncluded?: string[];
 };

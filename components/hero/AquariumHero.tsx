@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { AquariumNavbar } from '@/components/header/AquariumNavbar';
 import { AquariumHeroHeadline } from './AquariumHeroHeadline';
 import { AquariumRadialGallery } from './AquariumRadialGallery';
@@ -21,7 +22,7 @@ export function AquariumHero({
   galleryItems,
   logo,
   businessName = "Gabriel's Aquarium",
-  videoUrl = '/videos/aquarium-showcase.mp4',
+  videoUrl = '/videos/goldfish-reference.mp4',
   settings,
 }: AquariumHeroProps) {
   return (
@@ -33,7 +34,7 @@ export function AquariumHero({
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <video
           src={videoUrl}
-          poster="/images/hero-video-poster.jpg"
+          poster="/images/fish-02-goldfish.jpg"
           autoPlay
           loop
           muted
@@ -65,6 +66,10 @@ export function AquariumHero({
         secondaryCta={settings?.heroCtaSecondary}
         experienceItems={settings?.heroExperienceItems}
       />
+
+      <Link href="/media-credits" className="absolute bottom-6 right-6 z-40 text-[10px] text-white/80 bg-black/40 rounded-full px-3 py-1.5 hover:text-white">
+        Representative fish footage · Credits
+      </Link>
 
       {/* 4. Bottom-Left Floating Guarantee Badge (z-index: 40) */}
       <AquariumFloatingBadge

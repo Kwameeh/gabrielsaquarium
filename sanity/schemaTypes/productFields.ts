@@ -1,10 +1,10 @@
-import { defineField, type SlugIsUniqueValidator } from 'sanity';
+import { defineArrayMember, defineField, type SlugIsUniqueValidator } from 'sanity';
 
 export const PRODUCT_TYPES = ['tank', 'fish', 'feed', 'accessory'] as const;
 
 export const productGroups = [
-  { name: 'basics', title: 'Basics', default: true },
-  { name: 'specs', title: 'Details & specs' },
+  { name: 'basics', title: 'Quick Add', default: true },
+  { name: 'specs', title: 'More details (optional)' },
 ];
 
 export const isUniqueAcrossProducts: SlugIsUniqueValidator = async (slug, context) => {
@@ -21,36 +21,64 @@ export const titleField = (title = 'Name') =>
 
 export const slugField = defineField({
   name: 'slug',
+  title: 'Custom URL (optional)',
   type: 'slug',
-  group: 'basics',
+  group: 'specs',
+  description: 'Optional — click "Generate" for a clean link, or leave blank.',
   options: { source: 'title', isUnique: isUniqueAcrossProducts },
-  validation: (r) => r.required(),
 });
 
 export const imagesField = defineField({
   name: 'images',
+  title: 'Photos',
   type: 'array',
   group: 'basics',
-  of: [{ type: 'image', options: { hotspot: true }, fields: [{ name: 'alt', type: 'string', title: 'Alt text' }] }],
+  of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', type: 'string', title: 'Alt text' })] })],
   validation: (r) => r.required().min(1),
 });
 
-export const descriptionField = defineField({ name: 'description', type: 'text', rows: 4, group: 'basics' });
+export const videoFileField = defineField({
+  name: 'videoFile',
+  title: 'Video (optional)',
+  type: 'file',
+  group: 'specs',
+  options: { accept: 'video/mp4,video/webm' },
+  description: 'Optional short preview only (up to 15 MB). Use a dedicated video host for longer videos. Upload only footage you own or have permission to use.',
+  validation: (rule) => rule.custom(async (value, context) => {
+    const ref = value?.asset?._ref;
+    if (!ref) return true;
+    const asset = await context.getClient({ apiVersion: '2025-01-01' }).fetch<{ size?: number } | null>(
+      '*[_id == $id][0]{size}', { id: ref },
+    );
+    return !asset?.size || asset.size <= 15 * 1024 * 1024 || 'Keep preview clips below 15 MB; use a video host for larger files.';
+  }),
+});
+
+export const videoUrlField = defineField({
+  name: 'videoUrl',
+  title: 'Video URL (optional)',
+  type: 'url',
+  group: 'specs',
+  description: 'Optional external video link if not uploading a file above.',
+});
+
+export const descriptionField = defineField({ name: 'description', title: 'Short description', type: 'text', rows: 3, group: 'specs' });
 
 export const featuredField = defineField({
   name: 'featured',
   title: 'Show on home page',
   type: 'boolean',
-  initialValue: false,
-  group: 'basics',
+  initialValue: true,
+  group: 'specs',
 });
 
 export const priceField = defineField({
   name: 'price',
-  title: 'Price (GHS)',
+  title: 'Price (GHS, optional)',
   type: 'number',
   group: 'basics',
-  validation: (r) => r.required().min(0),
+  description: 'Leave blank to show “Price on request”. Add a confirmed price to enable ordering.',
+  validation: (r) => r.positive(),
 });
 
 export const inStockField = (title = 'In stock') =>
